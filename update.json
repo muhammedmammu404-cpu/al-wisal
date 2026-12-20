@@ -41,14 +41,14 @@
  ],
  "cities": {},
  "web": {
-  "version": 24,
-  "base": "https://raw.githubusercontent.com/muhammedmammu404-cpu/al-wisal/46cdfc24a7fa28a40a9efdcfda92d2b095260e30/docs/",
+  "version": 25,
+  "base": "https://raw.githubusercontent.com/muhammedmammu404-cpu/al-wisal/e4df0efe2d5a49f647f66d813170cf81ab3cc40f/docs/",
   "files": [
    "boot-icon.webp",
    "data.js",
    "index.html"
   ],
-  "notes": "Sharper opening icon",
-  "notesAr": "أيقونة افتتاح أوضح"
+  "notes": "Smoother opening after an update",
+  "notesAr": "افتتاح أنعم بعد التحديث"
  }
 }
