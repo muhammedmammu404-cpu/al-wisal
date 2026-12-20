@@ -1,8 +1,8 @@
 {
- "version": 19,
- "apk": "https://raw.githubusercontent.com/muhammedmammu404-cpu/al-wisal/a07faada6d44e9cddb6ca909004cd58aab37dede/AlWisal.apk",
- "notes": "Country flags and a new rising noor",
- "notesAr": "أعلام الدول ونور صاعد جديد",
+ "version": 20,
+ "apk": "https://raw.githubusercontent.com/muhammedmammu404-cpu/al-wisal/cf3bc41199ff6e1d53d69d31379b8663930a368c/AlWisal.apk",
+ "notes": "Faster updates: after this one, most updates download in seconds",
+ "notesAr": "تحديثات أسرع: بعد هذا التحديث، تُنزَّل معظم التحديثات في ثوانٍ",
  "dars": [
   {
    "country": "Saudi Arabia",
@@ -39,5 +39,10 @@
    "notes": "Sample entry: edit or delete it"
   }
  ],
- "cities": {}
+ "cities": {},
+ "web": {
+  "version": 20,
+  "base": "https://raw.githubusercontent.com/muhammedmammu404-cpu/al-wisal/cf3bc41199ff6e1d53d69d31379b8663930a368c/docs/",
+  "files": []
+ }
 }
