@@ -1,8 +1,8 @@
 {
- "version": 18,
- "apk": "https://raw.githubusercontent.com/muhammedmammu404-cpu/al-wisal/8a62f81c2fa3af1518674b1f3908cd837fc39110/AlWisal.apk",
- "notes": "Zoom and rotate Diwan pages, new noor",
- "notesAr": "تكبير وتدوير صفحات الديوان، ونور جديد",
+ "version": 19,
+ "apk": "https://raw.githubusercontent.com/muhammedmammu404-cpu/al-wisal/a07faada6d44e9cddb6ca909004cd58aab37dede/AlWisal.apk",
+ "notes": "Country flags and a new rising noor",
+ "notesAr": "أعلام الدول ونور صاعد جديد",
  "dars": [
   {
    "country": "Saudi Arabia",
