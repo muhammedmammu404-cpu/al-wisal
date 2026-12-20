@@ -1,8 +1,8 @@
 {
- "version": 17,
- "apk": "https://raw.githubusercontent.com/muhammedmammu404-cpu/al-wisal/f9c41c5f7456ca8621d9a6ef3cd4c785e119e1de/AlWisal.apk",
- "notes": "Calligraphy grows into the screen on opening",
- "notesAr": "الخط يكبر عند فتح التطبيق",
+ "version": 18,
+ "apk": "https://raw.githubusercontent.com/muhammedmammu404-cpu/al-wisal/8a62f81c2fa3af1518674b1f3908cd837fc39110/AlWisal.apk",
+ "notes": "Zoom and rotate Diwan pages, new noor",
+ "notesAr": "تكبير وتدوير صفحات الديوان، ونور جديد",
  "dars": [
   {
    "country": "Saudi Arabia",
