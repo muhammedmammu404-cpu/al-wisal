@@ -1,8 +1,8 @@
 {
- "version": 7,
+ "version": 8,
  "apk": "https://github.com/muhammedmammu404-cpu/al-wisal/raw/main/AlWisal.apk",
- "notes": "Updates now install inside the app",
- "notesAr": "التحديثات تُثبَّت الآن من داخل التطبيق",
+ "notes": "New Qaseeda list with first verses and search",
+ "notesAr": "قائمة قصائد جديدة بمطلع كل قصيدة مع البحث",
  "dars": [
   {
    "country": "Saudi Arabia",
