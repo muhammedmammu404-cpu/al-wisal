@@ -1,8 +1,8 @@
 {
- "version": 16,
+ "version": 17,
  "apk": "https://github.com/muhammedmammu404-cpu/al-wisal/raw/main/AlWisal.apk",
- "notes": "Opening graphic with noor",
- "notesAr": "شاشة افتتاحية بالنور",
+ "notes": "Calligraphy grows into the screen on opening",
+ "notesAr": "الخط يكبر عند فتح التطبيق",
  "dars": [
   {
    "country": "Saudi Arabia",
