@@ -1,8 +1,8 @@
 {
- "version": 12,
+ "version": 13,
  "apk": "https://github.com/muhammedmammu404-cpu/al-wisal/raw/main/AlWisal.apk",
- "notes": "Easier to read qaseeda verses",
- "notesAr": "مطالع القصائد أوضح للقراءة",
+ "notes": "Noor: soft light shining from above",
+ "notesAr": "نور ينزل من الأعلى",
  "dars": [
   {
    "country": "Saudi Arabia",
