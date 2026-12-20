@@ -38,6 +38,11 @@ body.deep #sheet{top:36%}
 #cpic.on img{transform:scale(1.04)}
 #cpic::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.55),rgba(0,0,0,0) 35%)}
 #cpic{-webkit-mask-image:linear-gradient(to bottom,#000 62%,transparent);mask-image:linear-gradient(to bottom,#000 62%,transparent)}
+#webok{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:12px;
+  padding:10px 10px 10px 16px;border-radius:999px;background:rgba(14,32,22,.94);color:#f3e2b5;font:15px Ruqaa,Georgia,serif;white-space:nowrap;
+  box-shadow:0 0 0 1px rgba(226,197,138,.5),0 0 24px rgba(255,226,150,.35),0 10px 24px rgba(0,0,0,.5);animation:webok .4s ease-out}
+#webok button{border:0;border-radius:999px;padding:8px 16px;background:linear-gradient(180deg,#e2c37a,#b98f3e);color:#1d1a10;font:600 14px Ruqaa,Georgia,serif}
+@keyframes webok{from{opacity:0;transform:translate(-50%,16px)}}
 #upd{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:rgba(0,0,0,.6);padding:24px}
 #upd .ub{max-width:340px;width:100%;box-sizing:border-box;text-align:center;padding:22px 20px 16px;border-radius:20px;color:var(--cream);
   background:linear-gradient(165deg,#14403d,#0a2422);border:1px solid #c9a55a;box-shadow:0 30px 60px rgba(0,0,0,.6)}
@@ -772,10 +777,20 @@ if (CFG.updateUrl){
   x.onload = () => { try { const j = JSON.parse(x.responseText), l = Array.isArray(j) ? j : j.dars;
     if (j.cities) { CITIES = j.cities; }
     if (l && l.length){ DARS = l.map(norm); localStorage.setItem(CACHE, JSON.stringify(l)); if (G) G.refresh(); render(); }
-    if (location.protocol === "file:" && j.version && j.apk && +j.version > +(CFG.appVersion||0)) showUpdate(j);   // APK updates only inside the Android app
+    const apkV = (window.AW && AW.apkVersion) ? AW.apkVersion() : +(CFG.appVersion||0);
+    if (location.protocol === "file:" && j.version && j.apk && +j.version > apkV) showUpdate(j);   // a new APK: only for changes inside Android itself
+    else if (location.protocol === "file:" && j.web && +j.web.version > +(CFG.webVersion||0) && window.AW && AW.webUpdate) AW.webUpdate(JSON.stringify(j.web));   // design update: small files, downloads quietly
   } catch(e){} };
   x.send();
 }
+// a design update finished downloading: show it now if the person is still on the opening screens, else offer a refresh
+window.webReady = () => {
+  if (!location.hash || location.hash === "#/" || document.getElementById("boot")) { location.reload(); return; }
+  const ar = LANG === "ar", t = document.createElement("div"); t.id = "webok";
+  t.innerHTML = `<span>${ar ? "تم تحديث الوصال" : "Al-Wisal has been updated"}</span><button>${ar ? "عرض" : "Show"}</button>`;
+  t.querySelector("button").onclick = () => location.reload();
+  document.body.appendChild(t);
+};
 function showUpdate(j){
   const ar = LANG === "ar", d = document.createElement("div");
   d.id = "upd"; d.setAttribute("role","dialog"); d.setAttribute("aria-modal","true");
