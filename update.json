@@ -1,8 +1,8 @@
 {
- "version": 8,
+ "version": 9,
  "apk": "https://github.com/muhammedmammu404-cpu/al-wisal/raw/main/AlWisal.apk",
- "notes": "New Qaseeda list with first verses and search",
- "notesAr": "قائمة قصائد جديدة بمطلع كل قصيدة مع البحث",
+ "notes": "Qaseeda section in the Diwan page style",
+ "notesAr": "قسم القصائد بتصميم صفحات الديوان",
  "dars": [
   {
    "country": "Saudi Arabia",
