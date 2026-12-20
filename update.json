@@ -41,13 +41,14 @@
  ],
  "cities": {},
  "web": {
-  "version": 23,
-  "base": "https://raw.githubusercontent.com/muhammedmammu404-cpu/al-wisal/a52532109d9ee0a6c4882ee99d3ee1673e938189/docs/",
+  "version": 24,
+  "base": "https://raw.githubusercontent.com/muhammedmammu404-cpu/al-wisal/46cdfc24a7fa28a40a9efdcfda92d2b095260e30/docs/",
   "files": [
+   "boot-icon.webp",
    "data.js",
    "index.html"
   ],
-  "notes": "Star without a tail",
-  "notesAr": "نجمة بلا ذيل"
+  "notes": "Sharper opening icon",
+  "notesAr": "أيقونة افتتاح أوضح"
  }
 }
