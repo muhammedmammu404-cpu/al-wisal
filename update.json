@@ -41,13 +41,13 @@
  ],
  "cities": {},
  "web": {
-  "version": 21,
-  "base": "https://raw.githubusercontent.com/muhammedmammu404-cpu/al-wisal/c9c583641f3726861fa517aa644494e7c1470072/docs/",
+  "version": 22,
+  "base": "https://raw.githubusercontent.com/muhammedmammu404-cpu/al-wisal/6a1f5933992c4e7054f740d193ec01faf2fa66b4/docs/",
   "files": [
    "data.js",
    "index.html"
   ],
-  "notes": "White star of light around each qaseeda; page fills the screen sideways",
-  "notesAr": "نجمة نور بيضاء حول كل قصيدة؛ الصفحة تملأ الشاشة بالعرض"
+  "notes": "Shorter, slower star",
+  "notesAr": "نجمة أبطأ بذيل أقصر"
  }
 }
