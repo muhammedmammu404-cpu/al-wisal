@@ -40,7 +40,7 @@
   }
  ],
  "cities": {},
- "web": {
+ "web_paused": {
   "version": 25,
   "base": "https://raw.githubusercontent.com/muhammedmammu404-cpu/al-wisal/e4df0efe2d5a49f647f66d813170cf81ab3cc40f/docs/",
   "files": [
