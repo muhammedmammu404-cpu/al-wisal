@@ -818,7 +818,9 @@ if (CFG.updateUrl){
 }
 // a design update finished downloading: show it now if the person is still on the opening screens, else offer a refresh
 window.webReady = () => {
-  if (!location.hash || location.hash === "#/" || document.getElementById("boot")) { try { sessionStorage.setItem("aw_noboot","1"); } catch(e){} location.reload(); return; }
+  const bt = document.getElementById("boot");
+  if (bt && !bt.classList.contains("off")) { window.__reloadAfterBoot = true; return; }   // opening still playing: swap in the update when it ends
+  if (!location.hash || location.hash === "#/" || bt) { try { sessionStorage.setItem("aw_noboot","1"); } catch(e){} location.reload(); return; }
   const ar = LANG === "ar", t = document.createElement("div"); t.id = "webok";
   t.innerHTML = `<span>${ar ? "تم تحديث الوصال" : "Al-Wisal has been updated"}</span><button>${ar ? "عرض" : "Show"}</button>`;
   t.querySelector("button").onclick = () => location.reload();
@@ -853,8 +855,10 @@ function showUpdate(j){
 if (/^https?:$/.test(location.protocol) && "serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});
 (function(){ const b = document.getElementById("boot"); if (!b) return;
   if (window.parent !== window) { b.remove(); return; }   // not in the PC preview frame
-  try { if (sessionStorage.getItem("aw_noboot")) { sessionStorage.removeItem("aw_noboot"); b.remove(); return; } } catch(e){}   // reload after a quick update: no second opening
-  setTimeout(() => { b.classList.add("off"); setTimeout(() => b.remove(), 520); }, 2000); })();
+  try { if (sessionStorage.getItem("aw_noboot")) { sessionStorage.removeItem("aw_noboot"); b.classList.add("off"); setTimeout(() => b.remove(), 520); return; } } catch(e){}   // reload after a quick update: no second opening
+  setTimeout(() => {
+    if (window.__reloadAfterBoot) { try { sessionStorage.setItem("aw_noboot","1"); } catch(e){} location.reload(); return; }   // the opening plays once, then the updated app appears
+    b.classList.add("off"); setTimeout(() => b.remove(), 520); }, 2000); })();
 </script>
 </body>
 </html>
