@@ -1,8 +1,8 @@
 {
- "version": 9,
+ "version": 10,
  "apk": "https://github.com/muhammedmammu404-cpu/al-wisal/raw/main/AlWisal.apk",
- "notes": "Qaseeda section in the Diwan page style",
- "notesAr": "قسم القصائد بتصميم صفحات الديوان",
+ "notes": "Calligraphy lettering and moving light",
+ "notesAr": "خط عربي جميل وإضاءة متحركة",
  "dars": [
   {
    "country": "Saudi Arabia",
