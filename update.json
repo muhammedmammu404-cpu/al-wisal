@@ -1,0 +1,43 @@
+{
+ "version": 3,
+ "apk": "https://github.com/muhammedmammu404-cpu/al-wisal/raw/main/AlWisal.apk",
+ "notes": "",
+ "notesAr": "",
+ "dars": [
+  {
+   "country": "Saudi Arabia",
+   "city": "Dammam",
+   "name": "Maqarul kiram Dammam",
+   "address": "",
+   "photos": [
+    "https://raw.githubusercontent.com/muhammedmammu404-cpu/al-wisal/main/photos/maqarul-kiram-dammam.jpg"
+   ],
+   "lat": 26.446827,
+   "lng": 50.08129,
+   "amir": {
+    "name": "Hameed",
+    "phone": "0572127687",
+    "whatsapp": "",
+    "photo": ""
+   },
+   "notes": ""
+  },
+  {
+   "country": "India",
+   "city": "Kozhikode",
+   "name": "Sample Dar (Kozhikode)",
+   "address": "Replace with the real address",
+   "photos": [],
+   "lat": 11.2588,
+   "lng": 75.7804,
+   "amir": {
+    "name": "Masool name here",
+    "phone": "+91 00000 00000",
+    "whatsapp": "",
+    "photo": ""
+   },
+   "notes": "Sample entry: edit or delete it"
+  }
+ ],
+ "cities": {}
+}
