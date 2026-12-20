@@ -122,9 +122,18 @@ body.m-home #noor{z-index:5} body.m-home header{z-index:6!important}
   background:radial-gradient(ellipse,rgba(255,250,228,1),rgba(246,214,130,.55) 35%,transparent 70%);animation:breathe 7s ease-in-out infinite}
 body.m-q #noor{z-index:3} body.m-q header{z-index:4} body.m-q #noor .rays{top:110px} body.m-q #noor .src{top:calc(110px - 14vw);width:70vw;height:40vw}
 body.m-home #noor .src{top:-6vw;width:70vw;height:40vw}
-#noor i{position:absolute;bottom:-20px;width:5px;height:5px;border-radius:50%;background:#fff8df;box-shadow:0 0 10px 4px rgba(255,226,150,.6);animation:drift 13s linear infinite}
-body.m-q .qm{animation:halo 5s ease-in-out infinite}
-body.m-q .qi:nth-child(3n+2) .qm{animation-delay:1.6s} body.m-q .qi:nth-child(3n) .qm{animation-delay:3.2s}
+#noor i{position:absolute;bottom:-60px;width:var(--w,3px);height:var(--h,34px);border-radius:999px;will-change:transform,opacity;
+  background:linear-gradient(to top,rgba(255,214,120,0),rgba(255,226,150,.55) 60%,#fffbe9);filter:drop-shadow(0 0 6px rgba(255,214,120,.9));
+  animation:noorUp var(--d,9s) cubic-bezier(.35,.1,.6,1) infinite;animation-delay:var(--dl,0s);opacity:0}
+#noor i::after{content:"";position:absolute;left:50%;top:-3px;width:calc(var(--w,3px) * 2.4);aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:#fffdf2;box-shadow:0 0 10px 4px rgba(255,230,160,.85)}
+#noor i.o{width:var(--w,8px);height:var(--w,8px);background:radial-gradient(circle,#fffbe9,rgba(255,220,140,.5) 45%,transparent 70%);filter:none}
+#noor i.o::after{display:none}
+@keyframes noorUp{0%{transform:translate3d(0,0,0) scale(.6);opacity:0}12%{opacity:1}50%{transform:translate3d(var(--sx,10px),-55vh,0) scale(1)}85%{opacity:.85}100%{transform:translate3d(calc(var(--sx,10px) * -.6),-115vh,0) scale(.8);opacity:0}}
+body.m-q #noor .rays,body.m-q #noor .src{display:none}
+body.m-q #noor::before{content:"";position:absolute;left:-10%;right:-10%;bottom:-8vh;height:38vh;background:radial-gradient(ellipse at 50% 100%,rgba(255,214,120,.28),transparent 70%);animation:breathe 6s ease-in-out infinite;will-change:opacity}
+body.m-q .qm{position:relative}
+body.m-q .qm::after{content:"";position:absolute;inset:-6px;border-radius:50%;box-shadow:0 0 16px 5px rgba(255,226,150,.7);opacity:0;animation:breathe 5s ease-in-out infinite;will-change:opacity}
+body.m-q .qi:nth-child(3n+2) .qm::after{animation-delay:1.6s} body.m-q .qi:nth-child(3n) .qm::after{animation-delay:3.2s}
 body.m-q .qb b{text-shadow:0 0 14px rgba(226,190,110,.45)}
 body.m-q .qi{box-shadow:inset 0 0 0 3px #faf6ea,inset 0 0 0 4px rgba(201,165,90,.55),0 0 22px -6px rgba(255,220,140,.55),0 10px 18px -12px rgba(90,60,0,.5)}
 #title{animation:titleGlow 6s ease-in-out infinite;overflow:visible;text-overflow:clip;padding:2px 0}
@@ -144,6 +153,14 @@ body.m-q .qi{box-shadow:inset 0 0 0 3px #faf6ea,inset 0 0 0 4px rgba(201,165,90,
 @keyframes bootIc{0%{opacity:0;transform:scale(.45)}25%{opacity:1}100%{opacity:1;transform:scale(1.7)}}
 #ver{position:absolute;left:0;right:0;bottom:6px;text-align:center;font-size:11px;color:rgba(120,90,30,.55);z-index:3;pointer-events:none}
 @keyframes bootUp{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(-125vh);opacity:0}}
+/* page zoom viewer: pinch, double-tap, buttons, rotate to fit */
+#zv{position:fixed;inset:0;z-index:40;background:#0d1a14;display:none;touch-action:none;overflow:hidden}
+#zv.on{display:block}
+#zv img{position:absolute;left:50%;top:50%;transform-origin:0 0;user-select:none;-webkit-user-drag:none;will-change:transform;background:#fff;box-shadow:0 10px 40px rgba(0,0,0,.6)}
+#zv .zb{position:absolute;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:12px;z-index:2}
+#zv .zt{position:absolute;top:calc(12px + env(safe-area-inset-top));left:12px;right:12px;display:flex;justify-content:space-between;align-items:center;z-index:2;color:#f3e2b5}
+#zv button{width:50px;height:50px;border-radius:50%;border:1.5px solid #d9a440;background:rgba(17,49,33,.85);color:#f3e2b5;font-size:22px;line-height:1;cursor:pointer}
+#zv .zt span{font-size:15px;padding:6px 12px;border-radius:999px;background:rgba(17,49,33,.85);border:1px solid rgba(217,164,64,.5)}
 @media(prefers-reduced-motion:reduce){#noor .rays,#noor .src,#noor i,.qm,#title,#hcards .gico,#hcards .bt3{animation:none!important}}
 @media(prefers-reduced-motion:reduce){#cpic,#cpic img{transition:none}}
 .lab{font-size:12.5px;color:var(--gold);margin:0 6px 10px;letter-spacing:.04em;text-shadow:0 1px 6px #000}
@@ -257,7 +274,7 @@ body.m-home #sheet{display:none}
 <div id="sky"></div>
 <canvas id="gl"></canvas>
 <div id="cpic" aria-hidden="true"><img alt=""></div>
-<div id="noor" aria-hidden="true"><div class="src"></div><div class="rays"></div><i style="left:49%;animation-delay:12.3s;animation-duration:13.4s"></i><i style="left:14%;animation-delay:0.9s;animation-duration:14.2s"></i><i style="left:54%;animation-delay:7.6s;animation-duration:16.5s"></i><i style="left:35%;animation-delay:0.5s;animation-duration:13.6s"></i><i style="left:16%;animation-delay:3.1s;animation-duration:14.3s"></i><i style="left:15%;animation-delay:10.7s;animation-duration:11.7s"></i><i style="left:36%;animation-delay:8.2s;animation-duration:14.5s"></i><i style="left:15%;animation-delay:7.5s;animation-duration:13.4s"></i><i style="left:36%;animation-delay:0.6s;animation-duration:16.2s"></i><i style="left:45%;animation-delay:5.4s;animation-duration:14.2s"></i><i style="left:81%;animation-delay:4.0s;animation-duration:15.9s"></i><i style="left:31%;animation-delay:1.3s;animation-duration:14.4s"></i></div>
+<div id="noor" aria-hidden="true"><div class="src"></div><div class="rays"></div><i style="left:17.8%;--w:3px;--h:40px;--d:8.4s;--dl:2.2s;--sx:25px"></i><i style="left:47.6%;--w:4px;--h:33px;--d:8.5s;--dl:2.4s;--sx:-25px"></i><i class="o" style="left:3.4%;--w:10px;--d:10.1s;--dl:1.4s;--sx:18px"></i><i style="left:24.3%;--w:2px;--h:24px;--d:8.2s;--dl:10.0s;--sx:24px"></i><i style="left:86.0%;--w:4px;--h:50px;--d:6.2s;--dl:3.3s;--sx:6px"></i><i class="o" style="left:68.6%;--w:11px;--d:12.8s;--dl:3.7s;--sx:-21px"></i><i style="left:73.1%;--w:2px;--h:29px;--d:10.0s;--dl:0.2s;--sx:-15px"></i><i style="left:55.0%;--w:3px;--h:47px;--d:8.4s;--dl:1.9s;--sx:-23px"></i><i class="o" style="left:47.1%;--w:12px;--d:9.2s;--dl:7.8s;--sx:-17px"></i><i style="left:66.7%;--w:4px;--h:26px;--d:6.6s;--dl:4.8s;--sx:-1px"></i><i style="left:21.3%;--w:2px;--h:56px;--d:8.0s;--dl:3.7s;--sx:3px"></i><i class="o" style="left:50.1%;--w:8px;--d:13.0s;--dl:3.9s;--sx:-29px"></i><i style="left:82.1%;--w:2px;--h:53px;--d:6.0s;--dl:0.7s;--sx:13px"></i><i style="left:73.8%;--w:2px;--h:58px;--d:9.0s;--dl:5.6s;--sx:14px"></i><i class="o" style="left:12.8%;--w:11px;--d:8.9s;--dl:3.5s;--sx:29px"></i><i style="left:33.9%;--w:4px;--h:41px;--d:7.2s;--dl:1.7s;--sx:-14px"></i><i style="left:76.6%;--w:3px;--h:32px;--d:9.4s;--dl:6.8s;--sx:17px"></i><i class="o" style="left:94.0%;--w:9px;--d:12.6s;--dl:1.6s;--sx:17px"></i><i style="left:58.7%;--w:3px;--h:53px;--d:8.5s;--dl:6.7s;--sx:-10px"></i><i style="left:17.6%;--w:2px;--h:50px;--d:10.0s;--dl:7.7s;--sx:5px"></i><i class="o" style="left:7.5%;--w:8px;--d:8.3s;--dl:2.6s;--sx:-12px"></i><i style="left:5.3%;--w:2px;--h:32px;--d:8.0s;--dl:8.7s;--sx:16px"></i><i style="left:88.3%;--w:2px;--h:52px;--d:6.2s;--dl:1.4s;--sx:16px"></i><i class="o" style="left:52.5%;--w:11px;--d:10.4s;--dl:9.5s;--sx:27px"></i><i style="left:82.5%;--w:2px;--h:45px;--d:9.0s;--dl:4.3s;--sx:12px"></i><i style="left:88.6%;--w:3px;--h:41px;--d:6.7s;--dl:5.9s;--sx:-17px"></i></div>
 <div id="boot" aria-hidden="true"><div class="ic"><img src="app-icon.png" alt=""></div><i style="left:45.6%;animation-delay:0.90s;animation-duration:2.32s;height:26px"></i><i style="left:45.6%;animation-delay:1.37s;animation-duration:1.59s;height:28px"></i><i style="left:47.8%;animation-delay:0.98s;animation-duration:1.59s;height:26px"></i><i style="left:31.9%;animation-delay:0.15s;animation-duration:2.21s;height:13px"></i><i style="left:58.8%;animation-delay:0.63s;animation-duration:1.85s;height:17px"></i><i style="left:61.3%;animation-delay:1.33s;animation-duration:1.46s;height:13px"></i><i style="left:21.5%;animation-delay:0.39s;animation-duration:1.43s;height:26px"></i><i style="left:34.0%;animation-delay:0.95s;animation-duration:1.60s;height:19px"></i><i style="left:62.9%;animation-delay:0.80s;animation-duration:2.06s;height:26px"></i><i style="left:64.2%;animation-delay:0.65s;animation-duration:1.95s;height:14px"></i><i style="left:69.1%;animation-delay:0.50s;animation-duration:1.63s;height:21px"></i><i style="left:6.7%;animation-delay:0.90s;animation-duration:1.51s;height:15px"></i><i style="left:81.9%;animation-delay:0.62s;animation-duration:2.36s;height:12px"></i><i style="left:23.6%;animation-delay:1.48s;animation-duration:1.45s;height:24px"></i><i style="left:94.2%;animation-delay:0.64s;animation-duration:1.47s;height:18px"></i><i style="left:75.6%;animation-delay:0.43s;animation-duration:1.49s;height:22px"></i><i style="left:5.4%;animation-delay:0.66s;animation-duration:2.32s;height:16px"></i><i style="left:26.7%;animation-delay:0.16s;animation-duration:1.46s;height:27px"></i><i style="left:20.3%;animation-delay:0.89s;animation-duration:1.85s;height:18px"></i><i style="left:94.6%;animation-delay:1.23s;animation-duration:1.82s;height:24px"></i><i style="left:14.7%;animation-delay:0.67s;animation-duration:1.61s;height:20px"></i><i style="left:83.5%;animation-delay:1.56s;animation-duration:1.99s;height:12px"></i><i style="left:23.4%;animation-delay:0.63s;animation-duration:2.25s;height:30px"></i><i style="left:13.2%;animation-delay:1.58s;animation-duration:1.61s;height:20px"></i><i style="left:4.9%;animation-delay:0.98s;animation-duration:2.23s;height:24px"></i><i style="left:10.8%;animation-delay:0.14s;animation-duration:1.98s;height:19px"></i><i style="left:5.4%;animation-delay:0.59s;animation-duration:2.02s;height:16px"></i><i style="left:92.2%;animation-delay:0.77s;animation-duration:1.97s;height:24px"></i><i style="left:20.8%;animation-delay:0.25s;animation-duration:2.31s;height:19px"></i><i style="left:70.7%;animation-delay:0.25s;animation-duration:2.03s;height:29px"></i><i style="left:22.1%;animation-delay:1.52s;animation-duration:2.28s;height:14px"></i><i style="left:42.8%;animation-delay:0.17s;animation-duration:1.44s;height:20px"></i><i style="left:25.9%;animation-delay:1.13s;animation-duration:1.66s;height:27px"></i><i style="left:31.0%;animation-delay:0.28s;animation-duration:2.12s;height:14px"></i></div>
 <div id="qsplash" aria-hidden="true"><img src="q/p001.webp" alt=""></div>
 <div id="cover"><div class="cv"><img src="cover.jpg" alt=""><div class="hcards" id="hcards"></div><div id="ver"></div></div></div>
@@ -271,9 +288,11 @@ body.m-home #sheet{display:none}
     <input id="q" type="search" placeholder="Search country, city or Dar" autocomplete="off" aria-label="Search"></div>
 </header>
 <main id="sheet"></main>
-<div id="reader" hidden><div class="rbar"><button class="rb" id="rback" aria-label="Back">&#8592;</button><div class="rinfo"><b id="rp"></b><small id="rq"></small></div><button class="rb" id="rzoom" aria-label="Zoom">&#9906;</button></div>
+<div id="reader" hidden><div class="rbar"><button class="rb" id="rback" aria-label="Back">&#8592;</button><div class="rinfo"><b id="rp"></b><small id="rq"></small></div><button class="rb" id="rrot" aria-label="Rotate">&#10227;</button><button class="rb" id="rzoom" aria-label="Zoom">&#9906;</button></div>
   <div id="rtrack" dir="rtl"></div>
   <div class="rnav"><button class="rb" id="rnext" aria-label="Next page">&#8592;</button><button class="rb" id="rprev" aria-label="Previous page">&#8594;</button></div></div>
+<div id="zv" role="dialog" aria-modal="true"><img id="zimg" alt=""><div class="zt"><button id="zx" aria-label="Close">×</button><span id="zpg"></span><span style="visibility:hidden">.</span></div>
+  <div class="zb"><button id="zout" aria-label="Zoom out">−</button><button id="zfit" aria-label="Fit to screen">⤢</button><button id="zrot" aria-label="Rotate">⟳</button><button id="zin" aria-label="Zoom in">+</button></div></div>
 <div id="viewer" hidden role="dialog" aria-modal="true"><div class="vt"><span id="vc"></span><button class="vx" id="vx" aria-label="Close">×</button></div><div id="vtrack"></div></div>
 
 <script src="lib/three.min.js"></script>
@@ -676,7 +695,41 @@ function openReader(n){
 }
 function closeReader(){ if (rd.hidden) return; rd.hidden = true; document.body.classList.remove("reading"); rt.classList.remove("zoom"); }
 document.getElementById("rback").addEventListener("click", ()=>{ location.hash = "#/q"; });
-document.getElementById("rzoom").addEventListener("click", ()=>{ rt.classList.toggle("zoom"); const el = rt.children[rCur-1]; if (el) el.scrollIntoView({inline:"start", block:"nearest"}); });
+// ---------- page zoom viewer ----------
+const zv = document.getElementById("zv"), zi = document.getElementById("zimg");
+const Z = { s:1, x:0, y:0, r:0, fit:1 };
+function zApply(){ zi.style.transform = `translate(${Z.x}px,${Z.y}px) rotate(${Z.r}deg) scale(${Z.s}) translate(${-zi.naturalWidth/2}px,${-zi.naturalHeight/2}px)`; }
+function zFit(){ const W = innerWidth, H = innerHeight - 20, w = zi.naturalWidth || 1, h = zi.naturalHeight || 1, rot = Z.r % 180 !== 0;
+  Z.fit = Math.min(W / (rot ? h : w), H / (rot ? w : h)); Z.s = Z.fit; Z.x = 0; Z.y = 0; zApply(); }
+function zOpen(n, rotate){
+  zi.onload = () => { zi.style.width = zi.naturalWidth + "px"; zi.style.height = zi.naturalHeight + "px"; Z.r = rotate ? 90 : 0; zFit(); };
+  zi.src = "q/p" + String(n).padStart(3,"0") + ".webp"; document.getElementById("zpg").textContent = T("page", n, QN());
+  zv.className = "on"; history.pushState({zv:1}, "");
+}
+function zClose(){ if (!zv.classList.contains("on")) return; zv.className = ""; }
+function zZoom(f, cx, cy){ const ns = Math.max(Z.fit * .8, Math.min(Z.fit * 8, Z.s * f)); const k = ns / Z.s;
+  cx = cx ?? 0; cy = cy ?? 0; Z.x = cx - (cx - Z.x) * k; Z.y = cy - (cy - Z.y) * k; Z.s = ns; zApply(); }
+document.getElementById("zx").onclick = () => history.back();
+document.getElementById("zin").onclick = () => zZoom(1.4);
+document.getElementById("zout").onclick = () => zZoom(1/1.4);
+document.getElementById("zfit").onclick = () => zFit();
+document.getElementById("zrot").onclick = () => { Z.r = (Z.r + 90) % 360; zFit(); };
+addEventListener("popstate", zClose);
+addEventListener("resize", () => { if (zv.classList.contains("on")) zFit(); });
+{ const pts = new Map(); let last = null, lastTap = 0;
+  const C = e => ({ x: e.clientX - innerWidth/2, y: e.clientY - innerHeight/2 });
+  zv.addEventListener("pointerdown", e => { if (e.target.closest("button")) return; zv.setPointerCapture(e.pointerId); pts.set(e.pointerId, C(e)); last = null;
+    if (pts.size === 1){ const now = Date.now(); if (now - lastTap < 300){ const c = C(e); Z.s > Z.fit * 1.2 ? zFit() : zZoom(2.5, c.x, c.y); lastTap = 0; } else lastTap = now; } });
+  zv.addEventListener("pointermove", e => { if (!pts.has(e.pointerId)) return; const p0 = pts.get(e.pointerId), p = C(e); pts.set(e.pointerId, p);
+    if (pts.size === 1){ Z.x += p.x - p0.x; Z.y += p.y - p0.y; zApply(); }
+    else if (pts.size === 2){ const [a, b] = [...pts.values()], d = Math.hypot(a.x-b.x, a.y-b.y), m = {x:(a.x+b.x)/2, y:(a.y+b.y)/2};
+      if (last){ zZoom(d / last.d, m.x, m.y); Z.x += m.x - last.m.x; Z.y += m.y - last.m.y; zApply(); } last = { d, m }; } });
+  const up = e => { pts.delete(e.pointerId); last = null; }; zv.addEventListener("pointerup", up); zv.addEventListener("pointercancel", up);
+  zv.addEventListener("wheel", e => { e.preventDefault(); const c = C(e); zZoom(e.deltaY < 0 ? 1.15 : 1/1.15, c.x, c.y); }, { passive:false });
+}
+document.getElementById("rzoom").addEventListener("click", ()=> zOpen(rCur, false));
+document.getElementById("rrot").addEventListener("click", ()=> zOpen(rCur, true));
+rt.addEventListener("dblclick", ()=> zOpen(rCur, false));
 document.getElementById("rprev").addEventListener("click", ()=>{ const el = rt.children[rCur-2]; if (el) el.scrollIntoView({inline:"start", behavior:"smooth", block:"nearest"}); });
 document.getElementById("rnext").addEventListener("click", ()=>{ const el = rt.children[rCur]; if (el) el.scrollIntoView({inline:"start", behavior:"smooth", block:"nearest"}); });
 q.addEventListener("input", render);
