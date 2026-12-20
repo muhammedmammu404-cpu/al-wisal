@@ -1,8 +1,8 @@
 {
- "version": 10,
+ "version": 11,
  "apk": "https://github.com/muhammedmammu404-cpu/al-wisal/raw/main/AlWisal.apk",
- "notes": "Calligraphy lettering and moving light",
- "notesAr": "خط عربي جميل وإضاءة متحركة",
+ "notes": "Cleaner Qaseeda list",
+ "notesAr": "قائمة قصائد أبسط",
  "dars": [
   {
    "country": "Saudi Arabia",
