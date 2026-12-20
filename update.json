@@ -41,13 +41,13 @@
  ],
  "cities": {},
  "web": {
-  "version": 22,
-  "base": "https://raw.githubusercontent.com/muhammedmammu404-cpu/al-wisal/6a1f5933992c4e7054f740d193ec01faf2fa66b4/docs/",
+  "version": 23,
+  "base": "https://raw.githubusercontent.com/muhammedmammu404-cpu/al-wisal/a52532109d9ee0a6c4882ee99d3ee1673e938189/docs/",
   "files": [
    "data.js",
    "index.html"
   ],
-  "notes": "Shorter, slower star",
-  "notesAr": "نجمة أبطأ بذيل أقصر"
+  "notes": "Star without a tail",
+  "notesAr": "نجمة بلا ذيل"
  }
 }
