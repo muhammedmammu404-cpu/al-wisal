@@ -1,8 +1,8 @@
 {
- "version": 5,
+ "version": 6,
  "apk": "https://github.com/muhammedmammu404-cpu/al-wisal/raw/main/AlWisal.apk",
- "notes": "New app icon",
- "notesAr": "أيقونة جديدة للتطبيق",
+ "notes": "Future updates install inside the app",
+ "notesAr": "التحديثات القادمة تُثبَّت من داخل التطبيق",
  "dars": [
   {
    "country": "Saudi Arabia",
