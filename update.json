@@ -1,8 +1,8 @@
 {
- "version": 14,
+ "version": 15,
  "apk": "https://github.com/muhammedmammu404-cpu/al-wisal/raw/main/AlWisal.apk",
- "notes": "Noor over the Qaseeda page",
- "notesAr": "النور في صفحة القصائد",
+ "notes": "Diwan cover opening and cover-style Qaseeda page",
+ "notesAr": "غلاف الديوان عند الفتح وتصميم مستوحى منه",
  "dars": [
   {
    "country": "Saudi Arabia",
