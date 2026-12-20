@@ -1,8 +1,8 @@
 {
- "version": 4,
+ "version": 5,
  "apk": "https://github.com/muhammedmammu404-cpu/al-wisal/raw/main/AlWisal.apk",
- "notes": "Opening picture now fills the whole screen",
- "notesAr": "صورة البداية تملأ الشاشة الآن",
+ "notes": "New app icon",
+ "notesAr": "أيقونة جديدة للتطبيق",
  "dars": [
   {
    "country": "Saudi Arabia",
