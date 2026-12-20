@@ -1,5 +1,5 @@
 // Al-Wisal web app: works offline after the first visit.
-const CORE = "alwisal-core-w21";
+const CORE = "alwisal-core-21";
 const FILES = ["./", "index.html", "data.js", "app-icon.png", "globe-icon.png", "cover.jpg",
   "lib/three.min.js", "lib/topojson.min.js", "lib/world.js", "q/index.js", "q/band.jpg", "q/edge.jpg", "q/p001.webp", "flags/in.svg", "flags/sa.svg",
   "fonts/aref-ruqaa-arabic-400-normal.woff2", "fonts/aref-ruqaa-arabic-700-normal.woff2",
