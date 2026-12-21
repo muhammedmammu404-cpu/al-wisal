@@ -41,8 +41,8 @@
  ],
  "cities": {},
  "web2": {
-  "version": 37,
-  "base": "https://raw.githubusercontent.com/muhammedmammu404-cpu/al-wisal/ad2a27b8574f3a95ee55796c3847d6ce9f908d46/docs/",
+  "version": 38,
+  "base": "https://raw.githubusercontent.com/muhammedmammu404-cpu/al-wisal/02eceb7f59c7f4de20f15e3793f86034f8fa4e6a/docs/",
   "files": [
    "a/p001.webp",
    "a/p002.webp",
@@ -163,7 +163,7 @@
    "quran-icon.webp",
    "quran.js"
   ],
-  "notes": "New: the Holy Quran (Madani Mushaf)",
-  "notesAr": "جديد: القرآن الكريم (مصحف المدينة)"
+  "notes": "New order on the main page",
+  "notesAr": "ترتيب جديد للصفحة الرئيسية"
  }
 }
