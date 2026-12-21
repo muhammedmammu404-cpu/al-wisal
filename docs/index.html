@@ -361,6 +361,22 @@ body.m-home #sheet{display:none}
   .juzr>div{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;direction:rtl}
   .juzr a{flex:0 0 auto;min-width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#113121;color:#f3dd9c;border:1.5px solid #c9a04e;text-decoration:none;font-weight:700}
   #hcards .arq{font-family:"Ruqaa",serif!important;font-weight:700;font-size:21px;line-height:1.1;color:#f0cf7a;text-shadow:0 1px 0 #6b4a14,0 0 10px rgba(240,207,122,.3)}
+
+  /* travelling noor: a light that visits each card and gives it noor */
+  #hnoor{position:absolute;left:0;top:0;width:0;height:0;z-index:7;pointer-events:none;opacity:0}
+  #hnoor i{position:absolute;left:-44px;top:-44px;width:88px;height:88px;border-radius:50%;
+    background:radial-gradient(circle,rgba(255,255,250,1) 0 11%,rgba(255,242,200,.95) 20%,rgba(255,214,120,.5) 44%,rgba(255,200,90,0) 70%);
+    filter:blur(.3px);animation:hnPulse 1.6s ease-in-out infinite}
+  #hnoor i::after{content:"";position:absolute;inset:-30px;border-radius:50%;background:radial-gradient(circle,rgba(255,225,150,.28),rgba(255,225,150,0) 65%)}
+  @keyframes hnPulse{0%,100%{transform:scale(.9)}50%{transform:scale(1.12)}}
+  body:not(.m-home) #hnoor{display:none}
+  #hcards .c3.lit{animation:litCard 1.8s ease-out both!important}
+  #hcards .c3.lit img{animation:litImg 1.8s ease-out both}
+  @keyframes litCard{0%{box-shadow:0 0 26px -4px rgba(255,226,150,.55),0 24px 40px -18px rgba(0,0,0,.9)}
+    25%{box-shadow:0 0 46px 8px rgba(255,232,165,.95),0 0 0 2px rgba(255,236,180,.9) inset,0 24px 40px -18px rgba(0,0,0,.9);filter:brightness(1.22)}
+    100%{box-shadow:0 0 26px -4px rgba(255,226,150,.55),0 24px 40px -18px rgba(0,0,0,.9);filter:none}}
+  @keyframes litImg{25%{filter:drop-shadow(0 0 10px rgba(255,236,170,1)) brightness(1.15)}100%{filter:none}}
+  @media(prefers-reduced-motion:reduce){#hnoor{display:none}}
 </style>
 </head>
 <body>
@@ -371,7 +387,7 @@ body.m-home #sheet{display:none}
 <div id="boot" aria-hidden="true"><div class="ic"><img src="boot-icon.webp" alt=""></div><i style="left:45.6%;animation-delay:0.90s;animation-duration:2.32s;height:26px"></i><i style="left:45.6%;animation-delay:1.37s;animation-duration:1.59s;height:28px"></i><i style="left:47.8%;animation-delay:0.98s;animation-duration:1.59s;height:26px"></i><i style="left:31.9%;animation-delay:0.15s;animation-duration:2.21s;height:13px"></i><i style="left:58.8%;animation-delay:0.63s;animation-duration:1.85s;height:17px"></i><i style="left:61.3%;animation-delay:1.33s;animation-duration:1.46s;height:13px"></i><i style="left:21.5%;animation-delay:0.39s;animation-duration:1.43s;height:26px"></i><i style="left:34.0%;animation-delay:0.95s;animation-duration:1.60s;height:19px"></i><i style="left:62.9%;animation-delay:0.80s;animation-duration:2.06s;height:26px"></i><i style="left:64.2%;animation-delay:0.65s;animation-duration:1.95s;height:14px"></i><i style="left:69.1%;animation-delay:0.50s;animation-duration:1.63s;height:21px"></i><i style="left:6.7%;animation-delay:0.90s;animation-duration:1.51s;height:15px"></i><i style="left:81.9%;animation-delay:0.62s;animation-duration:2.36s;height:12px"></i><i style="left:23.6%;animation-delay:1.48s;animation-duration:1.45s;height:24px"></i><i style="left:94.2%;animation-delay:0.64s;animation-duration:1.47s;height:18px"></i><i style="left:75.6%;animation-delay:0.43s;animation-duration:1.49s;height:22px"></i><i style="left:5.4%;animation-delay:0.66s;animation-duration:2.32s;height:16px"></i><i style="left:26.7%;animation-delay:0.16s;animation-duration:1.46s;height:27px"></i><i style="left:20.3%;animation-delay:0.89s;animation-duration:1.85s;height:18px"></i><i style="left:94.6%;animation-delay:1.23s;animation-duration:1.82s;height:24px"></i><i style="left:14.7%;animation-delay:0.67s;animation-duration:1.61s;height:20px"></i><i style="left:83.5%;animation-delay:1.56s;animation-duration:1.99s;height:12px"></i><i style="left:23.4%;animation-delay:0.63s;animation-duration:2.25s;height:30px"></i><i style="left:13.2%;animation-delay:1.58s;animation-duration:1.61s;height:20px"></i><i style="left:4.9%;animation-delay:0.98s;animation-duration:2.23s;height:24px"></i><i style="left:10.8%;animation-delay:0.14s;animation-duration:1.98s;height:19px"></i><i style="left:5.4%;animation-delay:0.59s;animation-duration:2.02s;height:16px"></i><i style="left:92.2%;animation-delay:0.77s;animation-duration:1.97s;height:24px"></i><i style="left:20.8%;animation-delay:0.25s;animation-duration:2.31s;height:19px"></i><i style="left:70.7%;animation-delay:0.25s;animation-duration:2.03s;height:29px"></i><i style="left:22.1%;animation-delay:1.52s;animation-duration:2.28s;height:14px"></i><i style="left:42.8%;animation-delay:0.17s;animation-duration:1.44s;height:20px"></i><i style="left:25.9%;animation-delay:1.13s;animation-duration:1.66s;height:27px"></i><i style="left:31.0%;animation-delay:0.28s;animation-duration:2.12s;height:14px"></i></div>
 <script>setTimeout(function(){ var b = document.getElementById("boot"); if (b && !window.__reloadAfterBoot) b.remove(); }, 4500);</script>
 <div id="qsplash" aria-hidden="true"><img src="q/p001.webp" alt=""><img class="i2" alt=""></div>
-<div id="cover"><div class="cv"><img src="cover.jpg" alt=""><div class="hcards" id="hcards"></div><div id="ver"></div></div></div>
+<div id="cover"><div class="cv"><img src="cover.jpg" alt=""><div class="hcards" id="hcards"></div><div id="hnoor" aria-hidden="true"><i></i></div><div id="ver"></div></div></div>
 <header>
   <div class="top">
     <button class="back" id="back" aria-label="Back">&#8592;</button>
@@ -987,6 +1003,36 @@ if (!ANDROID && /^https?:$/.test(location.protocol) && "serviceWorker" in naviga
   setTimeout(() => {
     if (window.__reloadAfterBoot) { try { sessionStorage.setItem("aw_noboot","1"); } catch(e){} location.reload(); return; }   // the opening plays once, then the updated app appears
     b.classList.add("off"); setTimeout(() => b.remove(), 520); }, 2000); })();
+
+/* travelling noor on the main page */
+(function(){
+  const box = document.getElementById("hnoor"); if (!box || !box.animate) return;
+  const cv = box.parentElement; let busy = false, timer = 0;
+  const order = ["#/q","#/k","#/h","#/a","#/dar"];
+  function pt(el){ const a = cv.getBoundingClientRect(), r = el.getBoundingClientRect(); return [r.left - a.left + Math.min(34, r.width*.22), r.top - a.top + r.height/2]; }
+  async function tour(){
+    if (busy || !document.body.classList.contains("m-home") || document.hidden) return; busy = true;
+    try {
+      const a = cv.getBoundingClientRect(); let cur = [a.width/2, a.height*.05];
+      box.style.transform = `translate(${cur[0]}px,${cur[1]}px)`;
+      await box.animate([{opacity:0},{opacity:1}], {duration:700, fill:"forwards"}).finished;
+      for (const h of order){
+        if (!document.body.classList.contains("m-home")) break;
+        const el = document.querySelector(`#hcards a[href="${h}"]`); if (!el) continue;
+        const to = pt(el), mid = [(cur[0]+to[0])/2 + (to[1]-cur[1])*.18, Math.min(cur[1],to[1]) - 40];
+        await box.animate([{transform:`translate(${cur[0]}px,${cur[1]}px)`},{transform:`translate(${mid[0]}px,${mid[1]}px)`,offset:.5},{transform:`translate(${to[0]}px,${to[1]}px)`}],
+          {duration:1300, easing:"ease-in-out", fill:"forwards"}).finished;
+        el.classList.remove("lit"); void el.offsetWidth; el.classList.add("lit"); setTimeout(() => el.classList.remove("lit"), 1900);
+        cur = to; await new Promise(r => setTimeout(r, 700));
+      }
+      await box.animate([{transform:`translate(${cur[0]}px,${cur[1]}px)`, opacity:1},{transform:`translate(${cur[0]}px,${cur[1]-60}px)`, opacity:0}], {duration:900, fill:"forwards"}).finished;
+    } catch(e){}
+    busy = false;
+  }
+  function loop(){ clearTimeout(timer); timer = setTimeout(() => { tour().then(loop); }, 2500); }
+  window.addEventListener("hashchange", () => { if (document.body.classList.contains("m-home")) loop(); });
+  loop();
+})();
 </script>
 </body>
 </html>
