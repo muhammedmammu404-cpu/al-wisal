@@ -995,7 +995,8 @@ addEventListener("message", e => {
 
 // online updates: newest Dar list + "Update available" for a newer APK
 var ANDROID = location.protocol === "file:" || location.hostname === "appassets.androidplatform.net";   // inside the Android app
-if (CFG.updateUrl){
+function checkUpdates(){
+  if (!CFG.updateUrl) return;
   const x = new XMLHttpRequest();
   x.open("GET", CFG.updateUrl + (CFG.updateUrl.includes("?")?"&":"?") + "t=" + Date.now());
   x.onload = () => { try { const j = JSON.parse(x.responseText), l = Array.isArray(j) ? j : j.dars;
@@ -1011,6 +1012,10 @@ if (CFG.updateUrl){
   } catch(e){} };
   x.send();
 }
+checkUpdates();
+// also check again whenever the app comes back to the screen (Android often keeps it open in the background)
+let lastCheck = Date.now();
+document.addEventListener("visibilitychange", () => { if (!document.hidden && Date.now() - lastCheck > 60000){ lastCheck = Date.now(); checkUpdates(); } });
 // a design update finished downloading: show it now if the person is still on the opening screens, else offer a refresh
 window.webReady = () => {
   const bt = document.getElementById("boot");
