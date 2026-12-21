@@ -364,10 +364,11 @@ body.m-home #sheet{display:none}
 
   /* travelling noor: a light that visits each card and gives it noor */
   #hnoor{position:absolute;left:0;top:0;width:0;height:0;z-index:7;pointer-events:none;opacity:0;transition:opacity 1s;will-change:transform}
-  #hnoor i{position:absolute;left:-44px;top:-44px;width:88px;height:88px;border-radius:50%;
-    background:radial-gradient(circle,rgba(255,255,250,1) 0 11%,rgba(255,242,200,.95) 20%,rgba(255,214,120,.5) 44%,rgba(255,200,90,0) 70%);
-    filter:blur(.3px);animation:hnPulse 1.6s ease-in-out infinite}
-  #hnoor i::after{content:"";position:absolute;inset:-30px;border-radius:50%;background:radial-gradient(circle,rgba(255,225,150,.28),rgba(255,225,150,0) 65%)}
+  #hnoor{mix-blend-mode:screen}
+  #hnoor i{position:absolute;left:-44px;top:-44px;width:88px;height:88px;border-radius:50%;mix-blend-mode:screen;
+    background:radial-gradient(circle,rgba(255,250,225,.55) 0 8%,rgba(255,236,180,.38) 20%,rgba(255,214,130,.16) 45%,rgba(255,200,90,0) 70%);
+    animation:hnPulse 1.6s ease-in-out infinite}
+  #hnoor i::after{content:"";position:absolute;inset:-30px;border-radius:50%;background:radial-gradient(circle,rgba(255,225,150,.14),rgba(255,225,150,0) 65%)}
   @keyframes hnPulse{0%,100%{transform:scale(.9)}50%{transform:scale(1.12)}}
   body:not(.m-home) #hnoor{display:none}
   @media(prefers-reduced-motion:reduce){#hnoor{display:none}}
