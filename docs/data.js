@@ -20,7 +20,7 @@ window.DAR_CONFIG = {
   appTitle: "Al-Wisal",
   appTitleAr: "الوصال",
   appVersion: 21,   // raise this with android:versionCode for every new APK
-  webVersion: 44,   // raise this for every design update (index.html and small files), no new APK needed
+  webVersion: 45,   // raise this for every design update (index.html and small files), no new APK needed
   updateUrl: "https://raw.githubusercontent.com/muhammedmammu404-cpu/al-wisal/main/update.json"
 };
 
