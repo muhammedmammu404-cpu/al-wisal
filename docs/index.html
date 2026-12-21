@@ -576,7 +576,7 @@ const STR = {
     selCountry:"SELECT COUNTRY", countrySub:(l,d)=>pl(l,"location")+" · "+pl(d,"Dar"), drag:"Drag the globe to turn it", none:"No Dars yet",
     selLoc:"Select location", locs:"LOCATIONS", dars:n=>pl(n,"Dar"), noHere:"No Dar here yet", masool:"MASOOL", loc:"Location", call:"Call", wa:"WhatsApp",
     ph:"Search country, city or Dar", back:"Back", allPhotos:"See all photos", close:"Close",
-    homeSub:"", qaseeda:"Qaseeda", hadra:"Hadra", auraad:"Auraad", findDar:"Find Dar", bSub:p=>p+" pages", sFind:"Search the contents", qSub:(q,p)=>"Diwan · "+q+" qaseedas · "+p+" pages",
+    homeSub:"", qaseeda:"Qaseeda", hadra:"الحضرة", auraad:"Auraad", findDar:"Find Dar", bSub:p=>p+" pages", sFind:"Search the contents", qSub:(q,p)=>"Diwan · "+q+" qaseedas · "+p+" pages",
     cont:"Continue reading", page:(n,t)=>"Page "+n+" / "+t, goto:"Go to page", open:"Open", list:"ALL QASEEDAS", qNum:n=>"Qaseeda "+n, qFind:"Search by first verse", qOpen:"Opening qaseeda", pg:"Page" },
   ar: { search:"بحث", results:n=>"النتائج: "+n, noFound:"لم يتم العثور على دار", summary:(d,c)=>"الدور: "+d+" · الدول: "+c,
     selCountry:"اختر الدولة", countrySub:(l,d)=>"المواقع: "+l+" · الدور: "+d, drag:"اسحب الكرة الأرضية لتدويرها", none:"لا توجد دور بعد",
@@ -670,6 +670,7 @@ function hideCity(){ clearTimeout(cpicT); cpic.classList.remove("on"); cpicKey =
 function render(){
   const all = parts(), mode = all[0] === "dar" ? "dar" : BOOKS[all[0]] ? "q" : "home";
   if (mode === "q" && all[0] !== BK){ BK = all[0]; rBuilt = false; closeReader(); }
+  if (mode === "q" && BOOKS[BK].direct && all.length < 2){ try { history.replaceState(history.state, "", "#/"+BK+"/"+(getLast()||1)); } catch(err){} return render(); }
   document.body.classList.toggle("m-home", mode==="home"); document.body.classList.toggle("m-q", mode==="q"); document.body.classList.toggle("m-dar", mode==="dar");
   if (mode !== "q") closeReader();
   if (mode !== "dar"){ hideCity(); document.body.classList.remove("deep"); q.value = ""; sheet.scrollTop = 0; return mode === "q" ? renderQ(all.slice(1)) : renderHome(); }
@@ -739,7 +740,7 @@ function renderHome(){
 // ---------- books: Qaseeda (Diwan), Hadra, Auraad ----------
 const BOOKS = {
   q: { t:"qaseeda", n:() => window.QPAGES || 0 },
-  h: { t:"hadra", n:() => 30, sub:"نظام وفواتح حضرة الذكر الكاملة", idx:[
+  h: { t:"hadra", n:() => 30, v:1, direct:1, sub:"نظام وفواتح حضرة الذكر الكاملة", idx:[
     {p:1, f:"الغلاف"}, {p:3, f:"الاستفتاح وفواتح الحضرة"}, {p:11, f:"دعوات خفيفة"}, {p:12, f:"الفاتحة والصلوات"},
     {p:15, f:"الذكر: المستفتح والذاكرون والمنشد"}, {p:19, f:"ختام الحضرة: التوسل"}, {p:25, f:"فواتح الحضرة الكاملة"},
     {p:27, f:"قصيدة التلقين: من له في الرجال شيخ كشيخي"} ] },
@@ -810,7 +811,7 @@ function openReader(n){
   loadAround(n); const el = rt.children[n-1]; if (el) el.scrollIntoView({inline:"start", block: BOOKS[BK].v ? "start" : "nearest"}); setPage(n);
 }
 function closeReader(){ if (rd.hidden) return; rd.hidden = true; document.body.classList.remove("reading"); rt.classList.remove("zoom"); }
-document.getElementById("rback").addEventListener("click", ()=>{ location.hash = "#/" + BK; });
+document.getElementById("rback").addEventListener("click", ()=>{ location.hash = BOOKS[BK].direct ? "#/" : "#/" + BK; });
 // ---------- page zoom viewer ----------
 const zv = document.getElementById("zv"), zi = document.getElementById("zimg");
 const Z = { s:1, x:0, y:0, r:0, fit:1 };
