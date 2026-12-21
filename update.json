@@ -41,8 +41,8 @@
  ],
  "cities": {},
  "web2": {
-  "version": 35,
-  "base": "https://raw.githubusercontent.com/muhammedmammu404-cpu/al-wisal/3368a454813c3d57388d031c09ecc75423173ee4/docs/",
+  "version": 36,
+  "base": "https://raw.githubusercontent.com/muhammedmammu404-cpu/al-wisal/cc20ce97e706925af115500377dc41998c63752b/docs/",
   "files": [
    "a/p001.webp",
    "a/p002.webp",
@@ -161,7 +161,7 @@
    "h/p030.webp",
    "index.html"
   ],
-  "notes": "Auraad: full title of number 6",
-  "notesAr": "الأوراد: العنوان الكامل"
+  "notes": "Auraad: Salat al-Dhatiya",
+  "notesAr": "الأوراد: الصلاة الذاتية"
  }
 }
