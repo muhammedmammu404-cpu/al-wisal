@@ -41,8 +41,8 @@
  ],
  "cities": {},
  "web2": {
-  "version": 27,
-  "base": "https://raw.githubusercontent.com/muhammedmammu404-cpu/al-wisal/7946cfb6da9497b680135aafb3415373cb14c2e0/docs/",
+  "version": 28,
+  "base": "https://raw.githubusercontent.com/muhammedmammu404-cpu/al-wisal/95dba8957e5902a7f829b30247d57e17fe60ad8b/docs/",
   "files": [
    "a/p001.webp",
    "a/p002.webp",
@@ -161,7 +161,7 @@
    "h/p030.webp",
    "index.html"
   ],
-  "notes": "New: Hadra and Auraad books",
-  "notesAr": "جديد: كتابا الحضرة والأوراد"
+  "notes": "Auraad contents start at Khatim al-Salawat",
+  "notesAr": "فهرس الأوراد يبدأ بخاتم الصلوات"
  }
 }
