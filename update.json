@@ -41,8 +41,8 @@
  ],
  "cities": {},
  "web2": {
-  "version": 43,
-  "base": "https://raw.githubusercontent.com/muhammedmammu404-cpu/al-wisal/f8e0897d77b268ac5f80edd80c9727c265c3b0f1/docs/",
+  "version": 44,
+  "base": "https://raw.githubusercontent.com/muhammedmammu404-cpu/al-wisal/e5857913e9579d5b4edd0920503026b99506cbe1/docs/",
   "files": [
    "a/p001.webp",
    "a/p002.webp",
@@ -163,7 +163,7 @@
    "quran-icon.webp",
    "quran.js"
   ],
-  "notes": "Free-flowing noor",
-  "notesAr": "نور يتدفق بحرية"
+  "notes": "Cards reflect the noor",
+  "notesAr": "البطاقات تعكس النور"
  }
 }
