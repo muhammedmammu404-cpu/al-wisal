@@ -910,7 +910,7 @@ function qMarkDraw(){
   const h = img.offsetHeight / 15.5, el = document.createElement("div");
   el.className = "qmark"; el.style.top = (img.offsetTop + m.y * img.offsetHeight - h/2) + "px"; el.style.height = h + "px";
   el.style.left = img.offsetLeft + "px"; el.style.width = img.offsetWidth + "px"; el.style.right = "auto";
-  el.onclick = ev => { ev.stopPropagation(); try { localStorage.removeItem("k_mark"); } catch(e){} qMarkDraw(); };
+  el.onclick = ev => { ev.stopPropagation(); if (Date.now() - (window.__qmAt || 0) < 900) return; try { localStorage.removeItem("k_mark"); } catch(e){} qMarkDraw(); };
   rs.appendChild(el);
 }
 (function(){
@@ -921,7 +921,7 @@ function qMarkDraw(){
     const img = ev.target, n = +img.parentElement.dataset.n; sx = ev.clientX; sy = ev.clientY; clearTimeout(t);
     t = setTimeout(() => { const r = img.getBoundingClientRect(), y = Math.max(0, Math.min(1, (sy - r.top) / r.height));
       try { localStorage.setItem("k_mark", JSON.stringify({p:n, y:+y.toFixed(4)})); } catch(e){}
-      if (navigator.vibrate) navigator.vibrate(25); qMarkDraw(); }, 550);
+      window.__qmAt = Date.now(); if (navigator.vibrate) navigator.vibrate(25); qMarkDraw(); }, 550);
   });
   const cancel = ev => { if (ev.type !== "pointermove" || Math.hypot(ev.clientX - sx, ev.clientY - sy) > 10) clearTimeout(t); };
   ["pointerup","pointercancel","pointermove","scroll"].forEach(k => rt.addEventListener(k, cancel, {passive:true}));
