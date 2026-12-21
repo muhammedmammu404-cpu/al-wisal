@@ -41,8 +41,8 @@
  ],
  "cities": {},
  "web2": {
-  "version": 51,
-  "base": "https://raw.githubusercontent.com/muhammedmammu404-cpu/al-wisal/d5b088a0d665c4729c7c6dedd3f8719e2981c1d4/docs/",
+  "version": 52,
+  "base": "https://raw.githubusercontent.com/muhammedmammu404-cpu/al-wisal/f3fb5fde7a8e343de93e53baa88259d3de27bc4f/docs/",
   "files": [
    "a/p001.webp",
    "a/p003.webp",
@@ -52,7 +52,7 @@
    "quran-icon.webp",
    "quran.js"
   ],
-  "notes": "Version label",
-  "notesAr": "رقم الإصدار"
+  "notes": "Check updates when reopening",
+  "notesAr": "التحقق من التحديثات عند العودة"
  }
 }
