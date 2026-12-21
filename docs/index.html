@@ -313,6 +313,8 @@ body.m-q .qi{position:relative;box-shadow:inset 0 0 0 3px #faf6ea,inset 0 0 0 4p
 [dir=rtl] #hcards .big b{font-size:20px}
 .qb small{display:block;margin-top:2px;font-size:12.5px;opacity:.85}
 /* Auraad: pages one under the other, scroll down */
+.rs img:not([src]){background:#f3ecd9 linear-gradient(100deg,transparent 30%,rgba(255,255,255,.6) 50%,transparent 70%) 0 0/250% 100%;animation:pgLoad 1.2s linear infinite}
+@keyframes pgLoad{from{background-position:130% 0}to{background-position:-30% 0}}
 #rtrack.vert{flex-direction:column;overflow-x:hidden;overflow-y:auto;scroll-snap-type:none}
 #rtrack.vert .rs{flex:none;height:auto;display:block;padding:3px 4px;text-align:center}
 #rtrack.vert .rs img{display:block;margin:0 auto;width:100%;max-width:900px;height:auto;max-height:none;min-height:0;aspect-ratio:818/1164;object-fit:contain;border-radius:2px}
@@ -780,9 +782,11 @@ function buildReader(){
   rt.querySelectorAll(".rs").forEach(x=>rObs.observe(x));
 }
 function loadAround(n){
-  const span = BOOKS[BK].v ? 4 : 2;
-  rt.querySelectorAll(".rs").forEach(x=>{ const k = +x.dataset.n, img = x.firstChild;
-    if (Math.abs(k-n) <= span){ if (!img.getAttribute("src")) img.src = img.dataset.src; } else if (img.getAttribute("src")) img.removeAttribute("src"); });
+  // pages near the one on screen load first and stay loaded, so going back is instant; far ones are released only on long jumps
+  const span = BOOKS[BK].v ? 6 : 4;
+  rt.querySelectorAll(".rs").forEach(x=>{ const k = +x.dataset.n, img = x.firstChild, d = Math.abs(k-n);
+    if (d <= span){ if (!img.getAttribute("src")) { img.decoding = "async"; img.src = img.dataset.src; } }
+    else if (d > 30 && img.getAttribute("src")) img.removeAttribute("src"); });
 }
 function setPage(n){
   rCur = n; loadAround(n);
