@@ -312,6 +312,11 @@ body.m-q .qi{position:relative;box-shadow:inset 0 0 0 3px #faf6ea,inset 0 0 0 4p
 #hcards .big b{font-size:16px;line-height:1.15;white-space:nowrap}
 [dir=rtl] #hcards .big b{font-size:20px}
 .qb small{display:block;margin-top:2px;font-size:12.5px;opacity:.85}
+/* Auraad: pages one under the other, scroll down */
+#rtrack.vert{flex-direction:column;overflow-x:hidden;overflow-y:auto;scroll-snap-type:none}
+#rtrack.vert .rs{flex:none;height:auto;display:block;padding:3px 4px;text-align:center}
+#rtrack.vert .rs img{display:block;margin:0 auto;width:100%;max-width:900px;height:auto;max-height:none;min-height:0;aspect-ratio:818/1164;object-fit:contain;border-radius:2px}
+#reader.vert .rnav{display:none}
 /* opening screen: Muhammed's picture with the two options; globe only in Find Dar */
 #cover{position:fixed;inset:0;z-index:4;display:none;align-items:center;justify-content:center;background:#fbf5e3}
 body.m-home #cover{display:flex}
@@ -728,7 +733,7 @@ const BOOKS = {
     {p:1, f:"الغلاف"}, {p:3, f:"الاستفتاح وفواتح الحضرة"}, {p:11, f:"دعوات خفيفة"}, {p:12, f:"الفاتحة والصلوات"},
     {p:15, f:"الذكر: المستفتح والذاكرون والمنشد"}, {p:19, f:"ختام الحضرة: التوسل"}, {p:25, f:"فواتح الحضرة الكاملة"},
     {p:27, f:"قصيدة التلقين: من له في الرجال شيخ كشيخي"} ] },
-  a: { t:"auraad", n:() => 84, sub:"مجموعة الأوراد", idx:[
+  a: { t:"auraad", n:() => 84, v:1, sub:"مجموعة الأوراد", idx:[
     {p:5, f:"خاتم الصلوات"}, {p:9, f:"الأساس"}, {p:10, f:"التحصين الشريف"},
     {p:14, f:"الحزب الكبير", s:"لسيدي إبراهيم الدسوقي"}, {p:25, f:"الحزب الصغير", s:"لسيدي إبراهيم الدسوقي"},
     {p:28, f:"الصلاة المحمدية", s:"لسيدي إبراهيم الدسوقي"}, {p:30, f:"صلاة ابن بشيش", s:"لسيدي عبد السلام بن بشيش"},
@@ -767,13 +772,17 @@ let rBuilt = false, rCur = 1, rObs = null;
 function buildReader(){
   if (rBuilt) return; rBuilt = true;
   if (rObs) rObs.disconnect();
+  rt.classList.toggle("vert", !!BOOKS[BK].v); rd.classList.toggle("vert", !!BOOKS[BK].v);
   rt.innerHTML = Array.from({length:QN()}, (_,i)=>`<div class="rs" data-n="${i+1}"><img alt="" data-src="${pageSrc(i+1)}"></div>`).join("");
-  rObs = new IntersectionObserver(es=>{ es.forEach(en=>{ if (en.isIntersecting && en.intersectionRatio > .55) setPage(+en.target.dataset.n); }); }, {root:rt, threshold:[.6]});
+  rObs = BOOKS[BK].v
+    ? new IntersectionObserver(es=>{ es.forEach(en=>{ if (en.isIntersecting) setPage(+en.target.dataset.n); }); }, {root:rt, rootMargin:"-45% 0px -45% 0px"})   // the page in the middle of the screen
+    : new IntersectionObserver(es=>{ es.forEach(en=>{ if (en.isIntersecting && en.intersectionRatio > .55) setPage(+en.target.dataset.n); }); }, {root:rt, threshold:[.6]});
   rt.querySelectorAll(".rs").forEach(x=>rObs.observe(x));
 }
 function loadAround(n){
+  const span = BOOKS[BK].v ? 4 : 2;
   rt.querySelectorAll(".rs").forEach(x=>{ const k = +x.dataset.n, img = x.firstChild;
-    if (Math.abs(k-n) <= 2){ if (!img.getAttribute("src")) img.src = img.dataset.src; } else if (img.getAttribute("src")) img.removeAttribute("src"); });
+    if (Math.abs(k-n) <= span){ if (!img.getAttribute("src")) img.src = img.dataset.src; } else if (img.getAttribute("src")) img.removeAttribute("src"); });
 }
 function setPage(n){
   rCur = n; loadAround(n);
@@ -786,7 +795,7 @@ function setPage(n){
 function openReader(n){
   buildReader(); document.body.classList.add("reading"); rd.hidden = false;
   rt.classList.remove("zoom");
-  loadAround(n); const el = rt.children[n-1]; if (el) el.scrollIntoView({inline:"start", block:"nearest"}); setPage(n);
+  loadAround(n); const el = rt.children[n-1]; if (el) el.scrollIntoView({inline:"start", block: BOOKS[BK].v ? "start" : "nearest"}); setPage(n);
 }
 function closeReader(){ if (rd.hidden) return; rd.hidden = true; document.body.classList.remove("reading"); rt.classList.remove("zoom"); }
 document.getElementById("rback").addEventListener("click", ()=>{ location.hash = "#/" + BK; });
