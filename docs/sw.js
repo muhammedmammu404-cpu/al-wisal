@@ -17,7 +17,7 @@ self.addEventListener("fetch", e => {
     return;
   }
   e.respondWith(caches.match(e.request).then(hit => hit || fetch(e.request).then(r => {
-    if (r.ok && (u.origin === location.origin || u.hostname === "raw.githubusercontent.com")) { const c = r.clone(); caches.open("alwisal-pages").then(k => k.put(e.request, c)); }
+    if (r.ok && !u.pathname.includes("/quran/") && (u.origin === location.origin || u.hostname === "raw.githubusercontent.com")) { const c = r.clone(); caches.open("alwisal-pages").then(k => k.put(e.request, c)); }
     return r;
   })));
 });

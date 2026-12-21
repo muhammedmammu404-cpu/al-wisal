@@ -310,7 +310,7 @@ body.m-q .qi{position:relative;box-shadow:inset 0 0 0 3px #faf6ea,inset 0 0 0 4p
 }
 
 /* home: four options in a 2 x 2 grid under the coffee pot */
-#hcards{display:grid;grid-template-columns:1fr 1fr;gap:8px;left:4.5%;right:4.5%;top:72.5%}
+#hcards{display:grid;grid-template-columns:1fr 1fr;gap:7px;left:4.5%;right:4.5%;top:64%}
 #hcards .c3{margin:0;padding:7px 8px;gap:7px;justify-content:flex-start;min-width:0}
 #hcards .c3 .t{min-width:0}
 #hcards .bt3{width:28px;height:38px}
@@ -345,6 +345,21 @@ body.m-home #sheet{display:none}
 @media(prefers-reduced-motion:reduce){.c3{animation:none}#sheet{transition:none}}
 
   #hcards .arn{font-family:"Amiri",serif!important;font-weight:700;font-size:20px;line-height:1;letter-spacing:0}
+
+  /* Quran */
+  #hcards .wide{grid-column:1/-1}
+  body[data-bk="k"] #rtrack .rs img{background:#fffdf4}
+  body[data-bk="k"] #rtrack .rs{background:#fffdf4}
+  .qdl{display:flex;align-items:center;gap:10px;padding:12px 14px!important;margin-bottom:10px}
+  .qdl .t{flex:1;display:flex;flex-direction:column;gap:4px}
+  .qdl .bar{display:block;height:7px;border-radius:4px;background:rgba(0,0,0,.25);overflow:hidden;margin-top:4px}
+  .qdl .bar i{display:block;height:100%;background:linear-gradient(90deg,#c9a04e,#f3d98e);transition:width .3s}
+  .qdl button{border:0;border-radius:10px;padding:9px 14px;background:linear-gradient(#e7c56f,#b98a2f);color:#1b2a1f;font:inherit;font-weight:700}
+  .qdl.ok{opacity:.9}
+  .juzr{margin:4px 0 12px}
+  .juzr>b{display:block;margin:0 4px 6px;color:#113121}
+  .juzr>div{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;direction:rtl}
+  .juzr a{flex:0 0 auto;min-width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#113121;color:#f3dd9c;border:1.5px solid #c9a04e;text-decoration:none;font-weight:700}
 </style>
 </head>
 <body>
@@ -378,6 +393,7 @@ body.m-home #sheet{display:none}
 <script src="lib/world.js"></script>
 <script src="data.js"></script>
 <script src="q/index.js"></script>
+<script src="quran.js"></script>
 <script>
 {
 const CFG = window.DAR_CONFIG || {};
@@ -578,13 +594,13 @@ const STR = {
     selCountry:"SELECT COUNTRY", countrySub:(l,d)=>pl(l,"location")+" · "+pl(d,"Dar"), drag:"Drag the globe to turn it", none:"No Dars yet",
     selLoc:"Select location", locs:"LOCATIONS", dars:n=>pl(n,"Dar"), noHere:"No Dar here yet", masool:"MASOOL", loc:"Location", call:"Call", wa:"WhatsApp",
     ph:"Search country, city or Dar", back:"Back", allPhotos:"See all photos", close:"Close",
-    homeSub:"", qaseeda:"Qaseeda", hadra:"الحضرة", auraad:"Auraad", findDar:"Find Dar", bSub:p=>p+" pages", sFind:"Search the contents", qSub:(q,p)=>"Diwan · "+q+" qaseedas · "+p+" pages",
+    homeSub:"", qaseeda:"Qaseeda", quran:"Holy Quran", qdlT:"Download the Mushaf", qdlS:"About 53 MB, only once. Then it works without internet.", qdlGo:"Download", qdlIng:(a,b)=>"Downloading the Mushaf… "+a+" / "+b, qdlDone:"The Mushaf is saved on this phone", qdlErr:"Download stopped. Check the internet and try again.", qdlRetry:"Try again", juz:"Juz", hadra:"الحضرة", auraad:"Auraad", findDar:"Find Dar", bSub:p=>p+" pages", sFind:"Search the contents", qSub:(q,p)=>"Diwan · "+q+" qaseedas · "+p+" pages",
     cont:"Continue reading", page:(n,t)=>"Page "+n+" / "+t, goto:"Go to page", open:"Open", list:"ALL QASEEDAS", qNum:n=>"Qaseeda "+n, qFind:"Search by first verse", qOpen:"Opening qaseeda", pg:"Page" },
   ar: { search:"بحث", results:n=>"النتائج: "+n, noFound:"لم يتم العثور على دار", summary:(d,c)=>"الدور: "+d+" · الدول: "+c,
     selCountry:"اختر الدولة", countrySub:(l,d)=>"المواقع: "+l+" · الدور: "+d, drag:"اسحب الكرة الأرضية لتدويرها", none:"لا توجد دور بعد",
     selLoc:"اختر الموقع", locs:"المواقع", dars:n=>"الدور: "+n, noHere:"لا توجد دار هنا بعد", masool:"المسؤول", loc:"الموقع", call:"اتصال", wa:"واتساب",
     ph:"ابحث عن دولة أو مدينة أو دار", back:"رجوع", allPhotos:"عرض كل الصور", close:"إغلاق",
-    homeSub:"", qaseeda:"القصائد", hadra:"الحضرة", auraad:"الأوراد", findDar:"ابحث عن دار", bSub:p=>p+" صفحة", sFind:"ابحث في الفهرس", qSub:(q,p)=>"الديوان · "+q+" قصيدة · "+p+" صفحة",
+    homeSub:"", qaseeda:"القصائد", quran:"القرآن الكريم", qdlT:"تحميل المصحف", qdlS:"حوالي ٥٣ ميجابايت مرة واحدة، ثم يعمل بدون إنترنت", qdlGo:"تحميل", qdlIng:(a,b)=>"جارٍ تحميل المصحف… "+num(a)+" / "+num(b), qdlDone:"المصحف محفوظ على هذا الهاتف", qdlErr:"توقف التحميل. تأكد من الإنترنت وحاول مرة أخرى", qdlRetry:"إعادة المحاولة", juz:"الأجزاء", hadra:"الحضرة", auraad:"الأوراد", findDar:"ابحث عن دار", bSub:p=>p+" صفحة", sFind:"ابحث في الفهرس", qSub:(q,p)=>"الديوان · "+q+" قصيدة · "+p+" صفحة",
     cont:"متابعة القراءة", page:(n,t)=>"صفحة "+n+" / "+t, goto:"اذهب إلى صفحة", open:"فتح", list:"كل القصائد", qNum:n=>"القصيدة "+n, qFind:"ابحث في القصائد", qOpen:"القصيدة الافتتاحية", pg:"صفحة" }
 };
 let LANG = "en";
@@ -672,6 +688,7 @@ function hideCity(){ clearTimeout(cpicT); cpic.classList.remove("on"); cpicKey =
 function render(){
   const all = parts(), mode = all[0] === "dar" ? "dar" : BOOKS[all[0]] ? "q" : "home";
   if (mode === "q" && all[0] !== BK){ BK = all[0]; rBuilt = false; closeReader(); }
+  document.body.dataset.bk = mode === "q" ? BK : "";
   if (mode === "q" && BOOKS[BK].direct && all.length < 2){ try { history.replaceState(history.state, "", "#/"+BK+"/"+(getLast()||1)); } catch(err){} return render(); }
   document.body.classList.toggle("m-home", mode==="home"); document.body.classList.toggle("m-q", mode==="q"); document.body.classList.toggle("m-dar", mode==="dar");
   if (mode !== "q") closeReader();
@@ -722,6 +739,7 @@ function renderHome(){
   const nq = (window.QIDX||[]).length - 1;
   const card = (href, icon, label, d) => `<a class="c3 big" href="${href}" style="animation-delay:${d}ms">${icon}<span class="t"><b>${label}</b></span></a>`;
   document.getElementById("hcards").innerHTML =
+    card("#/k", `<img class="bt3" src="quran-icon.webp" alt="">`, `<span class="arn">${T("quran")}</span>`, 0).replace('class="c3 big"', 'class="c3 big wide"') +
     card("#/q", `<img class="bt3" src="q/p001.webp" alt="">`, T("qaseeda"), 0) +
     card("#/h", `<img class="bt3" src="h/p001.webp" alt="">`, `<span class="arn">${T("hadra")}</span>`, 70) +
     card("#/a", `<img class="bt3" src="a/p001.webp" alt="">`, T("auraad"), 140) +
@@ -741,6 +759,7 @@ function renderHome(){
 
 // ---------- books: Qaseeda (Diwan), Hadra, Auraad ----------
 const BOOKS = {
+  k: { t:"quran", n:() => 604, sub:"مصحف المدينة النبوية", idx: (window.QURAN||{}).idx || [] },
   q: { t:"qaseeda", n:() => window.QPAGES || 0 },
   h: { t:"hadra", n:() => 30, v:1, direct:1, sub:"نظام وفواتح حضرة الذكر الكاملة", idx:[
     {p:1, f:"الغلاف"}, {p:3, f:"الاستفتاح وفواتح الحضرة"}, {p:11, f:"دعوات خفيفة"}, {p:12, f:"الفاتحة والصلوات"},
@@ -755,7 +774,47 @@ const BOOKS = {
 };
 let BK = "q";
 const QN = () => BOOKS[BK].n();
-const pageSrc = n => BK + "/p" + String(n).padStart(3,"0") + ".webp";
+const pageSrc = n => (BK === "k" ? (window.QURAN||{}).base : BK + "/") + "p" + String(n).padStart(3,"0") + ".webp";
+/* Quran: pages are downloaded once into the phone (Cache Storage) and then read offline */
+const QC = "quran-v1", hasCaches = "caches" in window;
+function qGet(url){
+  if (!hasCaches) return Promise.resolve(url);
+  return caches.open(QC).then(c => c.match(url)).then(r => r ? r.blob().then(b => URL.createObjectURL(b)) : url).catch(() => url);
+}
+function setImg(img){
+  const u = img.dataset.src;
+  if (!u.startsWith("http")) { img.src = u; return; }
+  img.dataset.on = "1";
+  qGet(u).then(v => { if (img.dataset.on === "1") img.src = v; else if (v.startsWith("blob:")) URL.revokeObjectURL(v); });
+}
+function dropImg(img){ img.dataset.on = ""; const v = img.getAttribute("src"); img.removeAttribute("src"); if (v && v.startsWith("blob:")) URL.revokeObjectURL(v); }
+const QDL = { run:false, done:0, total:604, err:false };
+const qOk = () => { try { return localStorage.getItem("quran_ok") === "1"; } catch(e){ return false; } };
+function qPaint(){
+  const box = document.getElementById("qdl"); if (!box) return;
+  if (qOk()) { box.innerHTML = `<span class="t"><b>${T("qdlDone")}</b></span>`; box.classList.add("ok"); setTimeout(() => box.remove(), 2500); return; }
+  const pc = Math.round(QDL.done * 100 / QDL.total);
+  box.innerHTML = `<span class="t"><b>${QDL.run ? T("qdlIng", QDL.done, QDL.total) : T("qdlT")}</b><small>${QDL.err ? T("qdlErr") : T("qdlS")}</small><span class="bar"><i style="width:${pc}%"></i></span></span>` +
+    (QDL.run ? "" : `<button type="button" id="qdlb">${QDL.err ? T("qdlRetry") : T("qdlGo")}</button>`);
+  const b = document.getElementById("qdlb"); if (b) b.onclick = qDownload;
+}
+async function qDownload(){
+  if (QDL.run || !hasCaches) return;
+  QDL.run = true; QDL.err = false; qPaint();
+  try {
+    const c = await caches.open(QC), base = window.QURAN.base;
+    const have = new Set((await c.keys()).map(r => r.url));
+    const todo = []; for (let n = 1; n <= 604; n++){ const u = base + "p" + String(n).padStart(3,"0") + ".webp"; if (!have.has(u)) todo.push(u); }
+    QDL.done = 604 - todo.length; qPaint();
+    let bad = 0;
+    const worker = async () => { while (todo.length){ const u = todo.shift(); let ok = false;
+      for (let t = 0; t < 3 && !ok; t++){ try { const r = await fetch(u, {cache:"no-store"}); if (r.ok){ await c.put(u, r); ok = true; } } catch(e){} }
+      if (ok) QDL.done++; else bad++; qPaint(); } };
+    await Promise.all(Array.from({length:6}, worker));
+    if (!bad) { try { localStorage.setItem("quran_ok", "1"); } catch(e){} } else QDL.err = true;
+  } catch(e){ QDL.err = true; }
+  QDL.run = false; qPaint();
+}
 const getLast = () => { try { return +localStorage.getItem(BK + "_last") || 0; } catch(e){ return 0; } };
 let qLast = 0;
 const num = n => LANG === "ar" ? Number(n).toLocaleString("ar-EG") : String(n);
@@ -764,10 +823,12 @@ function renderQ(p){
   const B = BOOKS[BK], isQ = BK === "q";
   qLast = getLast();
   head(T(B.t), isQ ? T("qSub", (window.QIDX||[]).length - 1, QN()) : (LANG === "ar" ? B.sub + " · " : "") + T("bSub", QN()), true);
-  const idx = isQ ? (window.QIDX || []) : B.idx.map((e,i) => ({p:e.p, f:e.f, s:e.s, n: B.idx[0].p === 1 ? i : i + 1}));
+  const idx = isQ ? (window.QIDX || []) : B.idx.map((e,i) => ({p:e.p, f:e.f, s:e.s, n: e.n || (B.idx[0].p === 1 ? i : i + 1)}));
   sheet.innerHTML = (qLast > 1 ? `<a class="c3 cont" href="#/${BK}/${qLast}"><span class="t"><b>${T("cont")}</b><small>${T("page", qLast, QN())}</small></span><span class="chev">&#8250;</span></a>` : "") +
     `<form class="goto" id="goto"><label for="gp">${T("goto")}</label><input id="gp" type="number" inputmode="numeric" min="1" max="${QN()}" placeholder="1 – ${QN()}"><button>${T("open")}</button></form>` +
     `<div class="qsearch"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e2c37a" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="qf" type="search" dir="rtl" placeholder="${isQ ? T("qFind") : T("sFind")}" aria-label="${T("qFind")}"></div>` +
+    (BK === "k" && !qOk() && hasCaches ? `<div class="c3 qdl" id="qdl"></div>` : "") +
+    (BK === "k" ? `<div class="juzr"><b>${T("juz")}</b><div>${(window.QURAN.juz||[]).map((pg,i)=>`<a href="#/k/${pg}">${num(i+1)}</a>`).join("")}</div></div>` : "") +
     `<div id="qlist">` +
     idx.map((e,i)=>`<a class="qi" href="#/${BK}/${e.p}" data-k="${esc(qNorm((e.f||"")+" "+(e.s||"")))}" style="animation-delay:${Math.min(i,10)*45}ms"><span class="qm">${e.n ? num(e.n) : "★"}</span><span class="qb"><b dir="rtl">${esc(e.f||"")}</b>${e.s ? `<small dir="rtl">${esc(e.s)}</small>` : ""}</span><span class="qp"><small>${T("pg")}</small>${num(e.p)}</span><s class="sp" style="--sd:-${((i*4.3)%15).toFixed(1)}s;--sr:${(15+(i%4)*1).toFixed(1)}s"></s></a>`).join("") + `</div>`;
   // the travelling star runs only on plaques that are on screen
@@ -777,6 +838,7 @@ function renderQ(p){
   document.getElementById("qf").addEventListener("input", ev => { const k = qNorm(ev.target.value);
     document.querySelectorAll("#qlist .qi").forEach(a => a.hidden = !!k && !a.dataset.k.includes(k)); });
   document.getElementById("goto").addEventListener("submit", e=>{ e.preventDefault(); const n = Math.max(1, Math.min(QN(), parseInt(document.getElementById("gp").value)||1)); location.hash = "#/"+BK+"/"+n; });
+  if (BK === "k") { qPaint(); if (!qOk() && !QDL.run && !QDL.err) qDownload(); }
   if (G) G.focus(null);
   if (p[0]) openReader(Math.max(1, Math.min(QN(), parseInt(p[0])||1))); else closeReader();
 }
@@ -796,8 +858,8 @@ function loadAround(n){
   // pages near the one on screen load first and stay loaded, so going back is instant; far ones are released only on long jumps
   const span = BOOKS[BK].v ? 6 : 4;
   rt.querySelectorAll(".rs").forEach(x=>{ const k = +x.dataset.n, img = x.firstChild, d = Math.abs(k-n);
-    if (d <= span){ if (!img.getAttribute("src")) { img.decoding = "async"; img.src = img.dataset.src; } }
-    else if (d > 30 && img.getAttribute("src")) img.removeAttribute("src"); });
+    if (d <= span){ if (!img.getAttribute("src") && img.dataset.on !== "1") { img.decoding = "async"; setImg(img); } }
+    else if (d > 30 && (img.getAttribute("src") || img.dataset.on === "1")) dropImg(img); });
 }
 function setPage(n){
   rCur = n; loadAround(n);
