@@ -41,8 +41,8 @@
  ],
  "cities": {},
  "web2": {
-  "version": 32,
-  "base": "https://raw.githubusercontent.com/muhammedmammu404-cpu/al-wisal/ca033f7ce0d8fd511ec705e6229e40e8d06381d2/docs/",
+  "version": 33,
+  "base": "https://raw.githubusercontent.com/muhammedmammu404-cpu/al-wisal/d28686e7716482e844f6ac14bf6a514f3e0a69ab/docs/",
   "files": [
    "a/p001.webp",
    "a/p002.webp",
@@ -161,7 +161,7 @@
    "h/p030.webp",
    "index.html"
   ],
-  "notes": "Hadra opens directly and scrolls down",
-  "notesAr": "الحضرة تفتح مباشرة مع التمرير للأسفل"
+  "notes": "Clearer Hadra name",
+  "notesAr": "اسم الحضرة أوضح"
  }
 }
