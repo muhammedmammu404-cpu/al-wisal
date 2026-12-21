@@ -780,7 +780,7 @@ function renderHome(){
     card("#/h", `<img class="bt3" src="h/p001.webp" alt="">`, `<span class="arn">${T("hadra")}</span>`, 210) +
     card("#/dar", `<img class="gico" src="globe-icon.png" alt="">`, T("findDar"), 280).replace('class="c3 big"', 'class="c3 big wide"');
   sheet.innerHTML = "";
-  document.getElementById("ver").textContent = "v" + (CFG.appVersion || "");
+  document.getElementById("ver").textContent = "v" + (CFG.appVersion || "") + "." + (CFG.webVersion || "");
   document.querySelectorAll('#hcards a[href="#/q"],#hcards a[href="#/h"],#hcards a[href="#/a"]').forEach(a => a.addEventListener("click", ev => {   // the book's cover as opening graphic, held 2 seconds
     ev.preventDefault();
     const k = a.getAttribute("href").slice(2), sp = document.getElementById("qsplash"), rise = k === "a";
