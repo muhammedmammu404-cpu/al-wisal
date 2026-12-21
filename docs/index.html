@@ -792,12 +792,16 @@ const BOOKS = {
 };
 let BK = "q";
 const QN = () => BOOKS[BK].n();
-const pageSrc = n => (BK === "k" ? (window.QURAN||{}).base : BK + "/") + "p" + String(n).padStart(3,"0") + ".webp";
+// Hadra and Auraad pages come from the al-wisal repo (kept on the phone once seen), so design updates stay small
+const BOOKBASE = "https://raw.githubusercontent.com/muhammedmammu404-cpu/al-wisal/c899a25e24f36764c7f9f172f7e003c8dd8c6e76/docs/";
+const pageSrc = n => (BK === "k" ? (window.QURAN||{}).base : ((location.protocol === "file:" || location.hostname === "appassets.androidplatform.net") && (BK === "h" || BK === "a")) ? BOOKBASE + BK + "/" : BK + "/") + "p" + String(n).padStart(3,"0") + ".webp";
 /* Quran: pages are downloaded once into the phone (Cache Storage) and then read offline */
 const QC = "quran-v1", hasCaches = "caches" in window;
 function qGet(url){
   if (!hasCaches) return Promise.resolve(url);
-  return caches.open(QC).then(c => c.match(url)).then(r => r ? r.blob().then(b => URL.createObjectURL(b)) : url).catch(() => url);
+  const name = url.includes("/quran/") ? QC : "books-v1";
+  return caches.open(name).then(c => c.match(url).then(r => r || fetch(url).then(f => { if (!f.ok) throw 0; c.put(url, f.clone()); return f; })))
+    .then(r => r.blob()).then(b => URL.createObjectURL(b)).catch(() => url);
 }
 function setImg(img){
   const u = img.dataset.src;
