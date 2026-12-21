@@ -348,8 +348,14 @@ body.m-home #sheet{display:none}
 
   /* Quran */
   #hcards .wide{grid-column:1/-1;justify-self:center;width:calc(50% - 3.5px)}
-  body[data-bk="k"] #rtrack .rs img{background:#fffdf4}
-  body[data-bk="k"] #rtrack .rs{background:#fffdf4}
+  /* Quran: the page fills the whole screen under the top bar, like a Mushaf app */
+  body[data-bk="k"] #reader{background:#fffdf4}
+  body[data-bk="k"] #rtrack .rs{background:#fffdf4;padding:0 2px env(safe-area-inset-bottom)}
+  body[data-bk="k"] #reader .rbar{background:#113121;box-shadow:0 2px 0 #c9a04e}
+  body[data-bk="k"] #rtrack:not(.zoom) .rs img{border-radius:0;box-shadow:none;background:transparent}
+  @media (orientation:portrait){ body[data-bk="k"] #rtrack:not(.zoom) .rs img{width:100%;height:100%;max-width:none;max-height:none;min-height:0;object-fit:fill} }
+  @media (orientation:landscape){ body[data-bk="k"] #rtrack .rs{padding-bottom:10px} }
+  body[data-bk="k"] #reader .rnav{display:none}
   .qdl{display:flex;align-items:center;gap:10px;padding:12px 14px!important;margin-bottom:10px}
   .qdl .t{flex:1;display:flex;flex-direction:column;gap:4px}
   .qdl .bar{display:block;height:7px;border-radius:4px;background:rgba(0,0,0,.25);overflow:hidden;margin-top:4px}
