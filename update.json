@@ -41,8 +41,8 @@
  ],
  "cities": {},
  "web2": {
-  "version": 30,
-  "base": "https://raw.githubusercontent.com/muhammedmammu404-cpu/al-wisal/628c9ccdb5764ee6ecd61cb3b78852209401001e/docs/",
+  "version": 31,
+  "base": "https://raw.githubusercontent.com/muhammedmammu404-cpu/al-wisal/80965392dcdb139f828493af5d0ff93eb207eec0/docs/",
   "files": [
    "a/p001.webp",
    "a/p002.webp",
@@ -161,7 +161,7 @@
    "h/p030.webp",
    "index.html"
   ],
-  "notes": "Pages load faster",
-  "notesAr": "تحميل أسرع للصفحات"
+  "notes": "Auraad opening: cover and picture rise up",
+  "notesAr": "افتتاح الأوراد: الغلاف والصورة يصعدان"
  }
 }
