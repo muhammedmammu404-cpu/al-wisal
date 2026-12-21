@@ -729,7 +729,7 @@ const BOOKS = {
     {p:15, f:"الذكر: المستفتح والذاكرون والمنشد"}, {p:19, f:"ختام الحضرة: التوسل"}, {p:25, f:"فواتح الحضرة الكاملة"},
     {p:27, f:"قصيدة التلقين: من له في الرجال شيخ كشيخي"} ] },
   a: { t:"auraad", n:() => 84, sub:"مجموعة الأوراد", idx:[
-    {p:1, f:"الغلاف"}, {p:4, f:"الفهرس"}, {p:5, f:"خاتم الصلوات"}, {p:9, f:"الأساس"}, {p:10, f:"التحصين الشريف"},
+    {p:5, f:"خاتم الصلوات"}, {p:9, f:"الأساس"}, {p:10, f:"التحصين الشريف"},
     {p:14, f:"الحزب الكبير", s:"لسيدي إبراهيم الدسوقي"}, {p:25, f:"الحزب الصغير", s:"لسيدي إبراهيم الدسوقي"},
     {p:28, f:"الصلاة المحمدية", s:"لسيدي إبراهيم الدسوقي"}, {p:30, f:"صلاة ابن بشيش", s:"لسيدي عبد السلام بن بشيش"},
     {p:34, f:"الحزب السيفي", s:"للإمام علي كرم الله وجهه"}, {p:73, f:"التوسل"}, {p:80, f:"سلسلة المشايخ الصغيرة"},
@@ -746,7 +746,7 @@ function renderQ(p){
   const B = BOOKS[BK], isQ = BK === "q";
   qLast = getLast();
   head(T(B.t), isQ ? T("qSub", (window.QIDX||[]).length - 1, QN()) : (LANG === "ar" ? B.sub + " · " : "") + T("bSub", QN()), true);
-  const idx = isQ ? (window.QIDX || []) : B.idx.map((e,i) => ({p:e.p, f:e.f, s:e.s, n:i}));
+  const idx = isQ ? (window.QIDX || []) : B.idx.map((e,i) => ({p:e.p, f:e.f, s:e.s, n: B.idx[0].p === 1 ? i : i + 1}));
   sheet.innerHTML = (qLast > 1 ? `<a class="c3 cont" href="#/${BK}/${qLast}"><span class="t"><b>${T("cont")}</b><small>${T("page", qLast, QN())}</small></span><span class="chev">&#8250;</span></a>` : "") +
     `<form class="goto" id="goto"><label for="gp">${T("goto")}</label><input id="gp" type="number" inputmode="numeric" min="1" max="${QN()}" placeholder="1 – ${QN()}"><button>${T("open")}</button></form>` +
     `<div class="qsearch"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e2c37a" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="qf" type="search" dir="rtl" placeholder="${isQ ? T("qFind") : T("sFind")}" aria-label="${T("qFind")}"></div>` +
