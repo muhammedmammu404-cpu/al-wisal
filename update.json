@@ -41,8 +41,8 @@
  ],
  "cities": {},
  "web2": {
-  "version": 29,
-  "base": "https://raw.githubusercontent.com/muhammedmammu404-cpu/al-wisal/827ae810cfe480cc2083c0850c22930ec5734542/docs/",
+  "version": 30,
+  "base": "https://raw.githubusercontent.com/muhammedmammu404-cpu/al-wisal/628c9ccdb5764ee6ecd61cb3b78852209401001e/docs/",
   "files": [
    "a/p001.webp",
    "a/p002.webp",
@@ -161,7 +161,7 @@
    "h/p030.webp",
    "index.html"
   ],
-  "notes": "Auraad: scroll down to read",
-  "notesAr": "الأوراد: القراءة بالتمرير للأسفل"
+  "notes": "Pages load faster",
+  "notesAr": "تحميل أسرع للصفحات"
  }
 }
