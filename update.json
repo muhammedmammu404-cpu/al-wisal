@@ -41,8 +41,8 @@
  ],
  "cities": {},
  "web2": {
-  "version": 33,
-  "base": "https://raw.githubusercontent.com/muhammedmammu404-cpu/al-wisal/d28686e7716482e844f6ac14bf6a514f3e0a69ab/docs/",
+  "version": 34,
+  "base": "https://raw.githubusercontent.com/muhammedmammu404-cpu/al-wisal/244de7ac7989ddb78d3074a630231ba18d2a2684/docs/",
   "files": [
    "a/p001.webp",
    "a/p002.webp",
@@ -161,7 +161,7 @@
    "h/p030.webp",
    "index.html"
   ],
-  "notes": "Clearer Hadra name",
-  "notesAr": "اسم الحضرة أوضح"
+  "notes": "Auraad: Salat al-Dhatiya",
+  "notesAr": "الأوراد: الصلاة الذاتية"
  }
 }
