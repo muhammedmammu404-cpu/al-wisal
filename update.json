@@ -41,8 +41,8 @@
  ],
  "cities": {},
  "web2": {
-  "version": 47,
-  "base": "https://raw.githubusercontent.com/muhammedmammu404-cpu/al-wisal/c20dddb874a40dbeb14ab56ea902612c7e259614/docs/",
+  "version": 48,
+  "base": "https://raw.githubusercontent.com/muhammedmammu404-cpu/al-wisal/f725fd8ef13396dde39fffa8204de36fcfee5de1/docs/",
   "files": [
    "a/p001.webp",
    "a/p003.webp",
@@ -52,7 +52,7 @@
    "quran-icon.webp",
    "quran.js"
   ],
-  "notes": "Faster updates",
-  "notesAr": "تحديثات أسرع"
+  "notes": "Quran page fills the screen",
+  "notesAr": "صفحة المصحف تملأ الشاشة"
  }
 }
