@@ -41,8 +41,8 @@
  ],
  "cities": {},
  "web2": {
-  "version": 31,
-  "base": "https://raw.githubusercontent.com/muhammedmammu404-cpu/al-wisal/80965392dcdb139f828493af5d0ff93eb207eec0/docs/",
+  "version": 32,
+  "base": "https://raw.githubusercontent.com/muhammedmammu404-cpu/al-wisal/ca033f7ce0d8fd511ec705e6229e40e8d06381d2/docs/",
   "files": [
    "a/p001.webp",
    "a/p002.webp",
@@ -161,7 +161,7 @@
    "h/p030.webp",
    "index.html"
   ],
-  "notes": "Auraad opening: cover and picture rise up",
-  "notesAr": "افتتاح الأوراد: الغلاف والصورة يصعدان"
+  "notes": "Hadra opens directly and scrolls down",
+  "notesAr": "الحضرة تفتح مباشرة مع التمرير للأسفل"
  }
 }
