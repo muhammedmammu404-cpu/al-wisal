@@ -41,8 +41,8 @@
  ],
  "cities": {},
  "web2": {
-  "version": 36,
-  "base": "https://raw.githubusercontent.com/muhammedmammu404-cpu/al-wisal/cc20ce97e706925af115500377dc41998c63752b/docs/",
+  "version": 37,
+  "base": "https://raw.githubusercontent.com/muhammedmammu404-cpu/al-wisal/ad2a27b8574f3a95ee55796c3847d6ce9f908d46/docs/",
   "files": [
    "a/p001.webp",
    "a/p002.webp",
@@ -159,9 +159,11 @@
    "h/p028.webp",
    "h/p029.webp",
    "h/p030.webp",
-   "index.html"
+   "index.html",
+   "quran-icon.webp",
+   "quran.js"
   ],
-  "notes": "Auraad: Salat al-Dhatiya",
-  "notesAr": "الأوراد: الصلاة الذاتية"
+  "notes": "New: the Holy Quran (Madani Mushaf)",
+  "notesAr": "جديد: القرآن الكريم (مصحف المدينة)"
  }
 }
