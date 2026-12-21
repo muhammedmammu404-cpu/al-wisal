@@ -343,6 +343,8 @@ body.m-home #gl,body.m-home #sky,body.m-home #cpic,body.m-q #gl,body.m-q #sky,bo
 body.m-home #sheet{display:none}
 
 @media(prefers-reduced-motion:reduce){.c3{animation:none}#sheet{transition:none}}
+
+  #hcards .arn{font-family:"Amiri",serif!important;font-weight:700;font-size:20px;line-height:1;letter-spacing:0}
 </style>
 </head>
 <body>
@@ -721,7 +723,7 @@ function renderHome(){
   const card = (href, icon, label, d) => `<a class="c3 big" href="${href}" style="animation-delay:${d}ms">${icon}<span class="t"><b>${label}</b></span></a>`;
   document.getElementById("hcards").innerHTML =
     card("#/q", `<img class="bt3" src="q/p001.webp" alt="">`, T("qaseeda"), 0) +
-    card("#/h", `<img class="bt3" src="h/p001.webp" alt="">`, T("hadra"), 70) +
+    card("#/h", `<img class="bt3" src="h/p001.webp" alt="">`, `<span class="arn">${T("hadra")}</span>`, 70) +
     card("#/a", `<img class="bt3" src="a/p001.webp" alt="">`, T("auraad"), 140) +
     card("#/dar", `<img class="gico" src="globe-icon.png" alt="">`, T("findDar"), 210);
   sheet.innerHTML = "";
