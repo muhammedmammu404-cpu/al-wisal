@@ -41,8 +41,8 @@
  ],
  "cities": {},
  "web2": {
-  "version": 50,
-  "base": "https://raw.githubusercontent.com/muhammedmammu404-cpu/al-wisal/9e188b5ee55a977daa8d84883d65c5b34924b0f4/docs/",
+  "version": 51,
+  "base": "https://raw.githubusercontent.com/muhammedmammu404-cpu/al-wisal/d5b088a0d665c4729c7c6dedd3f8719e2981c1d4/docs/",
   "files": [
    "a/p001.webp",
    "a/p003.webp",
@@ -52,7 +52,7 @@
    "quran-icon.webp",
    "quran.js"
   ],
-  "notes": "Quran marker fix",
-  "notesAr": "إصلاح علامة المصحف"
+  "notes": "Version label",
+  "notesAr": "رقم الإصدار"
  }
 }
