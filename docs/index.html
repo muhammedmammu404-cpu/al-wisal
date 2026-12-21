@@ -363,7 +363,7 @@ body.m-home #sheet{display:none}
   #hcards .arq{font-family:"Ruqaa",serif!important;font-weight:700;font-size:21px;line-height:1.1;color:#f0cf7a;text-shadow:0 1px 0 #6b4a14,0 0 10px rgba(240,207,122,.3)}
 
   /* travelling noor: a light that visits each card and gives it noor */
-  #hnoor{position:absolute;left:0;top:0;width:0;height:0;z-index:7;pointer-events:none;opacity:0}
+  #hnoor{position:absolute;left:0;top:0;width:0;height:0;z-index:7;pointer-events:none;opacity:0;transition:opacity 1s;will-change:transform}
   #hnoor i{position:absolute;left:-44px;top:-44px;width:88px;height:88px;border-radius:50%;
     background:radial-gradient(circle,rgba(255,255,250,1) 0 11%,rgba(255,242,200,.95) 20%,rgba(255,214,120,.5) 44%,rgba(255,200,90,0) 70%);
     filter:blur(.3px);animation:hnPulse 1.6s ease-in-out infinite}
@@ -1004,34 +1004,42 @@ if (!ANDROID && /^https?:$/.test(location.protocol) && "serviceWorker" in naviga
     if (window.__reloadAfterBoot) { try { sessionStorage.setItem("aw_noboot","1"); } catch(e){} location.reload(); return; }   // the opening plays once, then the updated app appears
     b.classList.add("off"); setTimeout(() => b.remove(), 520); }, 2000); })();
 
-/* travelling noor on the main page */
+/* free-flowing noor on the main page: it wanders by itself; any card it touches receives noor */
 (function(){
-  const box = document.getElementById("hnoor"); if (!box || !box.animate) return;
-  const cv = box.parentElement; let busy = false, timer = 0;
-  const order = ["#/q","#/k","#/h","#/a","#/dar"];
-  function pt(el){ const a = cv.getBoundingClientRect(), r = el.getBoundingClientRect(); return [r.left - a.left + Math.min(34, r.width*.22), r.top - a.top + r.height/2]; }
-  async function tour(){
-    if (busy || !document.body.classList.contains("m-home") || document.hidden) return; busy = true;
-    try {
-      const a = cv.getBoundingClientRect(); let cur = [a.width/2, a.height*.05];
-      box.style.transform = `translate(${cur[0]}px,${cur[1]}px)`;
-      await box.animate([{opacity:0},{opacity:1}], {duration:700, fill:"forwards"}).finished;
-      for (const h of order){
-        if (!document.body.classList.contains("m-home")) break;
-        const el = document.querySelector(`#hcards a[href="${h}"]`); if (!el) continue;
-        const to = pt(el), mid = [(cur[0]+to[0])/2 + (to[1]-cur[1])*.18, Math.min(cur[1],to[1]) - 40];
-        await box.animate([{transform:`translate(${cur[0]}px,${cur[1]}px)`},{transform:`translate(${mid[0]}px,${mid[1]}px)`,offset:.5},{transform:`translate(${to[0]}px,${to[1]}px)`}],
-          {duration:1300, easing:"ease-in-out", fill:"forwards"}).finished;
-        el.classList.remove("lit"); void el.offsetWidth; el.classList.add("lit"); setTimeout(() => el.classList.remove("lit"), 1900);
-        cur = to; await new Promise(r => setTimeout(r, 700));
+  const box = document.getElementById("hnoor"); if (!box) return;
+  const cv = box.parentElement;
+  let x = 0, y = 0, ang = Math.random()*6.28, turn = 0, last = 0, on = false, raf = 0, W = 0, H = 0;
+  const litAt = new WeakMap();
+  function size(){ const r = cv.getBoundingClientRect(); W = r.width; H = r.height; }
+  function start(){ if (on) return; on = true; size(); if (!x){ x = W*.5; y = H*.12; } box.style.opacity = 1; last = performance.now(); raf = requestAnimationFrame(step); }
+  function stop(){ on = false; cancelAnimationFrame(raf); box.style.opacity = 0; }
+  function step(t){
+    if (!on) return;
+    const dt = Math.min(.05, (t - last)/1000); last = t;
+    // gentle, ever-changing curve
+    turn += (Math.random() - .5) * 2.2 * dt; turn *= .985; turn = Math.max(-1.4, Math.min(1.4, turn));
+    ang += turn * dt;
+    // soft steering away from the edges
+    const m = 40, cx = W/2, cy = H/2;
+    if (x < m || x > W-m || y < H*.06 || y > H-m){ const want = Math.atan2(cy - y, cx - x); let d = want - ang; d = Math.atan2(Math.sin(d), Math.cos(d)); ang += d * 2.2 * dt; }
+    const sp = 62 + 18*Math.sin(t/2300);
+    x += Math.cos(ang)*sp*dt; y += Math.sin(ang)*sp*dt;
+    box.style.transform = `translate(${x}px,${y}px)`;
+    // touching a card gives it noor
+    const a = cv.getBoundingClientRect(), gx = a.left + x, gy = a.top + y;
+    document.querySelectorAll("#hcards .c3").forEach(el => {
+      const r = el.getBoundingClientRect();
+      if (gx > r.left-14 && gx < r.right+14 && gy > r.top-14 && gy < r.bottom+14 && t - (litAt.get(el)||0) > 2600){
+        litAt.set(el, t); el.classList.remove("lit"); void el.offsetWidth; el.classList.add("lit"); setTimeout(() => el.classList.remove("lit"), 1900);
       }
-      await box.animate([{transform:`translate(${cur[0]}px,${cur[1]}px)`, opacity:1},{transform:`translate(${cur[0]}px,${cur[1]-60}px)`, opacity:0}], {duration:900, fill:"forwards"}).finished;
-    } catch(e){}
-    busy = false;
+    });
+    raf = requestAnimationFrame(step);
   }
-  function loop(){ clearTimeout(timer); timer = setTimeout(() => { tour().then(loop); }, 2500); }
-  window.addEventListener("hashchange", () => { if (document.body.classList.contains("m-home")) loop(); });
-  loop();
+  function check(){ if (document.body.classList.contains("m-home") && !document.hidden) start(); else stop(); }
+  window.addEventListener("hashchange", () => setTimeout(check, 50));
+  document.addEventListener("visibilitychange", check);
+  window.addEventListener("resize", size);
+  setTimeout(check, 1500);
 })();
 </script>
 </body>
