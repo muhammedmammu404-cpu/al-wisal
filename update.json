@@ -41,8 +41,8 @@
  ],
  "cities": {},
  "web2": {
-  "version": 45,
-  "base": "https://raw.githubusercontent.com/muhammedmammu404-cpu/al-wisal/c322305d9d6056f6bbec233073ba119620cff2cc/docs/",
+  "version": 46,
+  "base": "https://raw.githubusercontent.com/muhammedmammu404-cpu/al-wisal/c899a25e24f36764c7f9f172f7e003c8dd8c6e76/docs/",
   "files": [
    "a/p001.webp",
    "a/p002.webp",
@@ -163,7 +163,7 @@
    "quran-icon.webp",
    "quran.js"
   ],
-  "notes": "Noor brightens the cards",
-  "notesAr": "النور يضيء البطاقات"
+  "notes": "See-through noor",
+  "notesAr": "نور شفاف"
  }
 }
