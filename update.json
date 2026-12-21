@@ -41,8 +41,8 @@
  ],
  "cities": {},
  "web2": {
-  "version": 42,
-  "base": "https://raw.githubusercontent.com/muhammedmammu404-cpu/al-wisal/66a8762ac5a19752d6e9044cf8ae57b0f77610b0/docs/",
+  "version": 43,
+  "base": "https://raw.githubusercontent.com/muhammedmammu404-cpu/al-wisal/f8e0897d77b268ac5f80edd80c9727c265c3b0f1/docs/",
   "files": [
    "a/p001.webp",
    "a/p002.webp",
@@ -163,7 +163,7 @@
    "quran-icon.webp",
    "quran.js"
   ],
-  "notes": "Travelling noor on the main page",
-  "notesAr": "نور يتنقل في الصفحة الرئيسية"
+  "notes": "Free-flowing noor",
+  "notesAr": "نور يتدفق بحرية"
  }
 }
