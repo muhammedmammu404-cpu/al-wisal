@@ -910,7 +910,8 @@ function qMarkDraw(){
   const h = img.offsetHeight / 15.5, el = document.createElement("div");
   el.className = "qmark"; el.style.top = (img.offsetTop + m.y * img.offsetHeight - h/2) + "px"; el.style.height = h + "px";
   el.style.left = img.offsetLeft + "px"; el.style.width = img.offsetWidth + "px"; el.style.right = "auto";
-  el.onclick = ev => { ev.stopPropagation(); if (Date.now() - (window.__qmAt || 0) < 900) return; try { localStorage.removeItem("k_mark"); } catch(e){} qMarkDraw(); };
+  el.addEventListener("pointerdown", () => { el._d = Date.now(); });
+  el.onclick = ev => { ev.stopPropagation(); if (!el._d || Date.now() - el._d > 450 || Date.now() - (window.__qmAt || 0) < 900) return; try { localStorage.removeItem("k_mark"); } catch(e){} qMarkDraw(); };
   rs.appendChild(el);
 }
 (function(){
