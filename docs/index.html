@@ -368,7 +368,8 @@ body.m-home #sheet{display:none}
   .juzr a{flex:0 0 auto;min-width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#113121;color:#f3dd9c;border:1.5px solid #c9a04e;text-decoration:none;font-weight:700}
   #hcards .arq{font-family:"Ruqaa",serif!important;font-weight:700;font-size:21px;line-height:1.1;color:#f0cf7a;text-shadow:0 1px 0 #6b4a14,0 0 10px rgba(240,207,122,.3)}
 
-  /* travelling noor: a light that visits each card and gives it noor */
+  
+/* travelling noor: a light that visits each card and gives it noor */
   #hnoor{position:absolute;left:0;top:0;width:0;height:0;z-index:7;pointer-events:none;opacity:0;transition:opacity 1s;will-change:transform}
   #hnoor{mix-blend-mode:screen}
   #hnoor i{position:absolute;left:-44px;top:-44px;width:88px;height:88px;border-radius:50%;mix-blend-mode:screen;
@@ -384,6 +385,16 @@ body.m-home #sheet{display:none}
     box-shadow:0 0 0 1.5px rgba(255,240,190,.95) inset}
   #hcards .c3 .t b{text-shadow:0 0 calc(14px * var(--nl,0)) rgba(255,246,215,.95)}
   #hcards .c3 img{filter:brightness(calc(1 + .3 * var(--nl,0))) drop-shadow(0 0 calc(10px * var(--nl,0)) rgba(255,232,165,.9))}
+  /* Quran marker: press and hold a line to mark it, tap the mark to remove it */
+  body[data-bk="k"] #rtrack .rs{position:relative}
+  body[data-bk="k"] #rtrack .rs img{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+  .qmark{position:absolute;left:0;right:0;pointer-events:auto;z-index:2;border-radius:6px;
+    background:linear-gradient(90deg,rgba(201,160,78,.0),rgba(240,200,110,.32) 12%,rgba(240,200,110,.32) 88%,rgba(201,160,78,0));
+    box-shadow:0 0 0 1px rgba(201,160,78,.35) inset;animation:qmIn .35s ease-out}
+  .qmark::after{content:"";position:absolute;right:-1px;top:-6px;width:18px;height:calc(100% + 18px);
+    background:linear-gradient(#b3261e,#8e1b15);clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%);box-shadow:0 2px 4px rgba(0,0,0,.4)}
+  @keyframes qmIn{from{opacity:0;transform:scaleX(.6)}to{opacity:1;transform:none}}
+  .qhint{font-size:13px;opacity:.75;margin:2px 6px 10px;color:#113121}
 </style>
 </head>
 <body>
@@ -619,13 +630,13 @@ const STR = {
     selLoc:"Select location", locs:"LOCATIONS", dars:n=>pl(n,"Dar"), noHere:"No Dar here yet", masool:"MASOOL", loc:"Location", call:"Call", wa:"WhatsApp",
     ph:"Search country, city or Dar", back:"Back", allPhotos:"See all photos", close:"Close",
     homeSub:"", qaseeda:"Qaseeda", quran:"القرآن الكريم", qdlT:"Download the Mushaf", qdlS:"About 53 MB, only once. Then it works without internet.", qdlGo:"Download", qdlIng:(a,b)=>"Downloading the Mushaf… "+a+" / "+b, qdlDone:"The Mushaf is saved on this phone", qdlErr:"Download stopped. Check the internet and try again.", qdlRetry:"Try again", juz:"Juz", hadra:"الحضرة", auraad:"Auraad", findDar:"Find Dar", bSub:p=>p+" pages", sFind:"Search the contents", qSub:(q,p)=>"Diwan · "+q+" qaseedas · "+p+" pages",
-    cont:"Continue reading", page:(n,t)=>"Page "+n+" / "+t, goto:"Go to page", open:"Open", list:"ALL QASEEDAS", qNum:n=>"Qaseeda "+n, qFind:"Search by first verse", qOpen:"Opening qaseeda", pg:"Page" },
+    cont:"Continue reading", mark:"Your marker", markHint:"Tip: press and hold on a line to mark it. Tap the mark to remove it.", page:(n,t)=>"Page "+n+" / "+t, goto:"Go to page", open:"Open", list:"ALL QASEEDAS", qNum:n=>"Qaseeda "+n, qFind:"Search by first verse", qOpen:"Opening qaseeda", pg:"Page" },
   ar: { search:"بحث", results:n=>"النتائج: "+n, noFound:"لم يتم العثور على دار", summary:(d,c)=>"الدور: "+d+" · الدول: "+c,
     selCountry:"اختر الدولة", countrySub:(l,d)=>"المواقع: "+l+" · الدور: "+d, drag:"اسحب الكرة الأرضية لتدويرها", none:"لا توجد دور بعد",
     selLoc:"اختر الموقع", locs:"المواقع", dars:n=>"الدور: "+n, noHere:"لا توجد دار هنا بعد", masool:"المسؤول", loc:"الموقع", call:"اتصال", wa:"واتساب",
     ph:"ابحث عن دولة أو مدينة أو دار", back:"رجوع", allPhotos:"عرض كل الصور", close:"إغلاق",
     homeSub:"", qaseeda:"القصائد", quran:"القرآن الكريم", qdlT:"تحميل المصحف", qdlS:"حوالي ٥٣ ميجابايت مرة واحدة، ثم يعمل بدون إنترنت", qdlGo:"تحميل", qdlIng:(a,b)=>"جارٍ تحميل المصحف… "+num(a)+" / "+num(b), qdlDone:"المصحف محفوظ على هذا الهاتف", qdlErr:"توقف التحميل. تأكد من الإنترنت وحاول مرة أخرى", qdlRetry:"إعادة المحاولة", juz:"الأجزاء", hadra:"الحضرة", auraad:"الأوراد", findDar:"ابحث عن دار", bSub:p=>p+" صفحة", sFind:"ابحث في الفهرس", qSub:(q,p)=>"الديوان · "+q+" قصيدة · "+p+" صفحة",
-    cont:"متابعة القراءة", page:(n,t)=>"صفحة "+n+" / "+t, goto:"اذهب إلى صفحة", open:"فتح", list:"كل القصائد", qNum:n=>"القصيدة "+n, qFind:"ابحث في القصائد", qOpen:"القصيدة الافتتاحية", pg:"صفحة" }
+    cont:"متابعة القراءة", mark:"علامتك", markHint:"اضغط مطولاً على السطر لوضع علامة، واضغط على العلامة لإزالتها", page:(n,t)=>"صفحة "+n+" / "+t, goto:"اذهب إلى صفحة", open:"فتح", list:"كل القصائد", qNum:n=>"القصيدة "+n, qFind:"ابحث في القصائد", qOpen:"القصيدة الافتتاحية", pg:"صفحة" }
 };
 let LANG = "en";
 try { LANG = localStorage.getItem("dar_lang") || (/^ar/i.test(navigator.language) ? "ar" : "en"); } catch(e){}
@@ -856,6 +867,7 @@ function renderQ(p){
     `<form class="goto" id="goto"><label for="gp">${T("goto")}</label><input id="gp" type="number" inputmode="numeric" min="1" max="${QN()}" placeholder="1 – ${QN()}"><button>${T("open")}</button></form>` +
     `<div class="qsearch"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e2c37a" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="qf" type="search" dir="rtl" placeholder="${isQ ? T("qFind") : T("sFind")}" aria-label="${T("qFind")}"></div>` +
     (BK === "k" && !qOk() && hasCaches ? `<div class="c3 qdl" id="qdl"></div>` : "") +
+    (BK === "k" ? (qMark() ? `<a class="c3 cont" href="#/k/${qMark().p}"><span class="t"><b>${T("mark")}</b><small>${T("page", qMark().p, 604)}</small></span><span class="chev">&#8250;</span></a>` : `<div class="qhint">${T("markHint")}</div>`) : "") +
     (BK === "k" ? `<div class="juzr"><b>${T("juz")}</b><div>${(window.QURAN.juz||[]).map((pg,i)=>`<a href="#/k/${pg}">${num(i+1)}</a>`).join("")}</div></div>` : "") +
     `<div id="qlist">` +
     idx.map((e,i)=>`<a class="qi" href="#/${BK}/${e.p}" data-k="${esc(qNorm((e.f||"")+" "+(e.s||"")))}" style="animation-delay:${Math.min(i,10)*45}ms"><span class="qm">${e.n ? num(e.n) : "★"}</span><span class="qb"><b dir="rtl">${esc(e.f||"")}</b>${e.s ? `<small dir="rtl">${esc(e.s)}</small>` : ""}</span><span class="qp"><small>${T("pg")}</small>${num(e.p)}</span><s class="sp" style="--sd:-${((i*4.3)%15).toFixed(1)}s;--sr:${(15+(i%4)*1).toFixed(1)}s"></s></a>`).join("") + `</div>`;
@@ -889,7 +901,35 @@ function loadAround(n){
     if (d <= span){ if (!img.getAttribute("src") && img.dataset.on !== "1") { img.decoding = "async"; setImg(img); } }
     else if (d > 30 && (img.getAttribute("src") || img.dataset.on === "1")) dropImg(img); });
 }
+/* Quran marker (one at a time) */
+function qMark(){ try { return JSON.parse(localStorage.getItem("k_mark") || "null"); } catch(e){ return null; } }
+function qMarkDraw(){
+  document.querySelectorAll(".qmark").forEach(m => m.remove());
+  const m = qMark(); if (BK !== "k" || !m) return;
+  const rs = rt.children[m.p - 1]; if (!rs) return; const img = rs.querySelector("img"); if (!img || !img.offsetHeight) return;
+  const h = img.offsetHeight / 15.5, el = document.createElement("div");
+  el.className = "qmark"; el.style.top = (img.offsetTop + m.y * img.offsetHeight - h/2) + "px"; el.style.height = h + "px";
+  el.style.left = img.offsetLeft + "px"; el.style.width = img.offsetWidth + "px"; el.style.right = "auto";
+  el.onclick = ev => { ev.stopPropagation(); try { localStorage.removeItem("k_mark"); } catch(e){} qMarkDraw(); };
+  rs.appendChild(el);
+}
+(function(){
+  let t = 0, sx = 0, sy = 0;
+  rt.addEventListener("contextmenu", ev => { if (BK === "k") ev.preventDefault(); });
+  rt.addEventListener("pointerdown", ev => {
+    if (BK !== "k" || rt.classList.contains("zoom") || ev.target.tagName !== "IMG") return;
+    const img = ev.target, n = +img.parentElement.dataset.n; sx = ev.clientX; sy = ev.clientY; clearTimeout(t);
+    t = setTimeout(() => { const r = img.getBoundingClientRect(), y = Math.max(0, Math.min(1, (sy - r.top) / r.height));
+      try { localStorage.setItem("k_mark", JSON.stringify({p:n, y:+y.toFixed(4)})); } catch(e){}
+      if (navigator.vibrate) navigator.vibrate(25); qMarkDraw(); }, 550);
+  });
+  const cancel = ev => { if (ev.type !== "pointermove" || Math.hypot(ev.clientX - sx, ev.clientY - sy) > 10) clearTimeout(t); };
+  ["pointerup","pointercancel","pointermove","scroll"].forEach(k => rt.addEventListener(k, cancel, {passive:true}));
+  rt.addEventListener("load", ev => { if (BK === "k") qMarkDraw(); }, true);
+  window.addEventListener("resize", () => setTimeout(qMarkDraw, 200));
+})();
 function setPage(n){
+  if (BK === "k") setTimeout(qMarkDraw, 0);
   rCur = n; loadAround(n);
   document.getElementById("rp").textContent = T("page", n, QN());
   if (BK === "q"){ const e = (window.QIDX||[]).filter(x=>x.p<=n).pop(); document.getElementById("rq").textContent = e && e.n ? T("qNum", e.n) : ""; }
