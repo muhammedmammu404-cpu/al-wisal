@@ -721,7 +721,7 @@ function showCity(url, ll){
 }
 function hideCity(){ clearTimeout(cpicT); cpic.classList.remove("on"); cpicKey = ""; }
 function render(){
-  const all = parts(), mode = all[0] === "dar" ? "dar" : BOOKS[all[0]] ? "q" : "home";
+  const all = parts(), mode = (all[0] === "dar" && CFG.showFindDar !== false) ? "dar" : BOOKS[all[0]] ? "q" : "home";
   if (mode === "q" && all[0] !== BK){ BK = all[0]; rBuilt = false; closeReader(); }
   document.body.dataset.bk = mode === "q" ? BK : "";
   if (mode === "q" && BOOKS[BK].direct && all.length < 2){ try { history.replaceState(history.state, "", "#/"+BK+"/"+(getLast()||1)); } catch(err){} return render(); }
@@ -778,7 +778,7 @@ function renderHome(){
     card("#/k", `<img class="gico" src="quran-icon.webp" alt="">`, `<span class="arq">${T("quran")}</span>`, 70) +
     card("#/a", `<img class="bt3" src="a/p001.webp" alt="">`, T("auraad"), 140) +
     card("#/h", `<img class="bt3" src="h/p001.webp" alt="">`, `<span class="arn">${T("hadra")}</span>`, 210) +
-    card("#/dar", `<img class="gico" src="globe-icon.png" alt="">`, T("findDar"), 280).replace('class="c3 big"', 'class="c3 big wide"');
+    (CFG.showFindDar === false ? "" : card("#/dar", `<img class="gico" src="globe-icon.png" alt="">`, T("findDar"), 280).replace('class="c3 big"', 'class="c3 big wide"'));   // Find Dar can be hidden from data.js
   sheet.innerHTML = "";
   document.getElementById("ver").textContent = "v" + (CFG.appVersion || "") + "." + (CFG.webVersion || "");
   document.querySelectorAll('#hcards a[href="#/q"],#hcards a[href="#/h"],#hcards a[href="#/a"]').forEach(a => a.addEventListener("click", ev => {   // the book's cover as opening graphic, held 2 seconds

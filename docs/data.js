@@ -20,7 +20,8 @@ window.DAR_CONFIG = {
   appTitle: "Al-Wisal",
   appTitleAr: "الوصال",
   appVersion: 21,   // raise this with android:versionCode for every new APK
-  webVersion: 53,   // raise this for every design update (index.html and small files), no new APK needed
+  showFindDar: false,   // Find Dar hidden for now (Muhammed, 2026-12-24); set to true to bring it back
+  webVersion: 54,   // raise this for every design update (index.html and small files), no new APK needed
   updateUrl: "https://raw.githubusercontent.com/muhammedmammu404-cpu/al-wisal/main/update.json"
 };
 
