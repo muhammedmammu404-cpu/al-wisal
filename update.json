@@ -21,22 +21,6 @@
     "photo": ""
    },
    "notes": ""
-  },
-  {
-   "country": "India",
-   "city": "Kozhikode",
-   "name": "Sample Dar (Kozhikode)",
-   "address": "Replace with the real address",
-   "photos": [],
-   "lat": 11.2588,
-   "lng": 75.7804,
-   "amir": {
-    "name": "Masool name here",
-    "phone": "+91 00000 00000",
-    "whatsapp": "",
-    "photo": ""
-   },
-   "notes": "Sample entry: edit or delete it"
   }
  ],
  "cities": {},

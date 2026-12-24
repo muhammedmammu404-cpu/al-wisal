@@ -445,7 +445,7 @@ const D2R = Math.PI/180;
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const ini = s => { const w = String(s||"?").split(/\s+/).filter(Boolean); return /[\u0600-\u06FF]/.test(w[0]||"") ? w[0][0] : w.slice(0,2).map(x=>x[0]).join("").toUpperCase(); };
 const dig = p => String(p||"").replace(/[^\d+]/g,"");
-const CC = {"saudi arabia":"966","india":"91"};
+const CC = {"saudi arabia":"966","india":"91","egypt":"20"};
 const intl = (p, country) => { let n = dig(p); if (!n) return ""; if (n.startsWith("+")) return n; if (n.startsWith("00")) return "+"+n.slice(2);
   const cc = CC[String(country||"").toLowerCase()]; if (cc){ if (n.startsWith(cc) && n.length > 10) return "+"+n; return "+"+cc+n.replace(/^0+/,""); } return n; };
 const pl = (n,w,ws) => n + " " + (n===1 ? w : (ws || w+"s"));
@@ -669,7 +669,7 @@ document.getElementById("lEn").addEventListener("click", ()=>setLang("en"));
 document.getElementById("lAr").addEventListener("click", ()=>setLang("ar"));
 
 function head(t,c,b){ document.getElementById("title").textContent=t; document.getElementById("crumb").textContent=c||""; document.getElementById("back").className="back"+(b?" show":""); }
-const FLAGS = {IN:1, SA:1};
+const FLAGS = {IN:1, SA:1, EG:1};
 const flagOf = c => { const k = CODE[String(c||"").toLowerCase()]; return k && FLAGS[k] ? "flags/"+k.toLowerCase()+".svg" : ""; };
 function cards(items){
   return items.map((it,i)=>`<a class="c3" href="${it.href}" style="animation-delay:${i*70}ms">${it.flag ? `<span class="flag"><img src="${it.flag}" alt=""></span>` : `<span class="cube">${esc(ini(it.name))}</span>`}<span class="t"><b>${esc(it.name)}</b><small>${esc(it.sub)}</small></span><span class="chev">&#8250;</span></a>`).join("");
@@ -752,7 +752,8 @@ function renderDar(p){
     return;
   }
   if (!p.length){
-    const bc = group(DARS,"country"), ns = Object.keys(bc).sort();
+    const bc = group(DARS,"country"); (CFG.countries||[]).forEach(c => { if (!bc[c]) bc[c] = []; });   // countries shown even before they have a Dar
+    const ns = Object.keys(bc).sort();
     head(T("findDar"), T("summary", DARS.length, ns.length), true);
     sheet.innerHTML = ns.length ? `<div class="lab">${T("selCountry")}</div>` + cards(ns.map(c=>({href:"#/dar/"+encodeURIComponent(c), flag:flagOf(c), name:cName(c), sub:T("countrySub", Object.keys(group(bc[c],"city")).length, bc[c].length)}))) + `<div class="foot">${T("drag")}</div>`
       : `<div class="empty">${T("none")}</div>`;
@@ -763,7 +764,7 @@ function renderDar(p){
   if (p.length===1){
     const bc = group(inC,"city");
     head(cName(p[0]), T("selLoc"), true);
-    sheet.innerHTML = `<div class="lab">${T("locs")}</div>` + cards(Object.keys(bc).sort().map(c=>({href:"#/dar/"+encodeURIComponent(p[0])+"/"+encodeURIComponent(c), name:c, sub:T("dars", bc[c].length)})));
+    sheet.innerHTML = !inC.length ? `<div class="empty">${T("noHere")}</div>` : `<div class="lab">${T("locs")}</div>` + cards(Object.keys(bc).sort().map(c=>({href:"#/dar/"+encodeURIComponent(p[0])+"/"+encodeURIComponent(c), name:c, sub:T("dars", bc[c].length)})));
     if (G) G.focus(placeOf(inC), 1, featureOf(p[0]));
     return;
   }

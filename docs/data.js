@@ -20,8 +20,9 @@ window.DAR_CONFIG = {
   appTitle: "Al-Wisal",
   appTitleAr: "الوصال",
   appVersion: 21,   // raise this with android:versionCode for every new APK
+  countries: ["Saudi Arabia", "India", "Egypt"],   // always listed in Find Dar
   showFindDar: true,   // set to false to hide Find Dar again
-  webVersion: 58,   // raise this for every design update (index.html and small files), no new APK needed
+  webVersion: 59,   // raise this for every design update (index.html and small files), no new APK needed
   updateUrl: "https://raw.githubusercontent.com/muhammedmammu404-cpu/al-wisal/main/update.json"
 };
 
@@ -34,29 +35,22 @@ window.CITIES = {
 };
 
 window.DARS = [
-  {
-    country: "India", city: "Kozhikode",
-    name: "Sample Dar (Kozhikode)", address: "Replace with the real address",
-    photo: "", lat: 11.2588, lng: 75.7804,
-    amir: { name: "Masool name here", phone: "+91 00000 00000", whatsapp: "+91 00000 00000" },
-    notes: "Sample entry: replace with your real Dar details"
+ {
+  "country": "Saudi Arabia",
+  "city": "Dammam",
+  "name": "Maqarul kiram Dammam",
+  "address": "",
+  "photos": [
+   "https://raw.githubusercontent.com/muhammedmammu404-cpu/al-wisal/main/photos/maqarul-kiram-dammam.jpg"
+  ],
+  "lat": 26.446827,
+  "lng": 50.08129,
+  "amir": {
+   "name": "Hameed Mash",
+   "phone": "966000000000",
+   "whatsapp": "",
+   "photo": ""
   },
-  {
-    country: "India", city: "Malappuram",
-    name: "Sample Dar (Malappuram)", address: "Replace with the real address",
-    photo: "", lat: 11.0732, lng: 76.0740,
-    amir: { name: "Masool name here", phone: "+91 00000 00000", whatsapp: "+91 00000 00000" }
-  },
-  {
-    country: "Saudi Arabia", city: "Riyadh",
-    name: "Sample Dar (Riyadh)", address: "Replace with the real address",
-    photo: "", lat: 24.7136, lng: 46.6753,
-    amir: { name: "Masool name here", phone: "+966 00 000 0000", whatsapp: "+966 00 000 0000" }
-  },
-  {
-    country: "Saudi Arabia", city: "Jeddah",
-    name: "Sample Dar (Jeddah)", address: "Replace with the real address",
-    photo: "", lat: 21.4858, lng: 39.1925,
-    amir: { name: "Masool name here", phone: "+966 00 000 0000", whatsapp: "" }
-  }
+  "notes": ""
+ }
 ];
