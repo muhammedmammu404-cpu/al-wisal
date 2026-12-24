@@ -445,11 +445,11 @@ const D2R = Math.PI/180;
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const ini = s => { const w = String(s||"?").split(/\s+/).filter(Boolean); return /[\u0600-\u06FF]/.test(w[0]||"") ? w[0][0] : w.slice(0,2).map(x=>x[0]).join("").toUpperCase(); };
 const dig = p => String(p||"").replace(/[^\d+]/g,"");
-const CC = {"saudi arabia":"966","india":"91","egypt":"20"};
+const CC = {"saudi arabia":"966","india":"91","egypt":"20","misr":"20"};
 const intl = (p, country) => { let n = dig(p); if (!n) return ""; if (n.startsWith("+")) return n; if (n.startsWith("00")) return "+"+n.slice(2);
   const cc = CC[String(country||"").toLowerCase()]; if (cc){ if (n.startsWith(cc) && n.length > 10) return "+"+n; return "+"+cc+n.replace(/^0+/,""); } return n; };
 const pl = (n,w,ws) => n + " " + (n===1 ? w : (ws || w+"s"));
-const ALIAS = {"usa":"United States of America","us":"United States of America","united states":"United States of America","uk":"United Kingdom","uae":"United Arab Emirates","ksa":"Saudi Arabia",
+const ALIAS = {"misr":"egypt","usa":"United States of America","us":"United States of America","united states":"United States of America","uk":"United Kingdom","uae":"United Arab Emirates","ksa":"Saudi Arabia",
   "bosnia & herzegovina":"Bosnia and Herz.","dominican republic":"Dominican Rep.","central african republic":"Central African Rep.","south sudan":"S. Sudan",
   "congo - kinshasa":"Dem. Rep. Congo","congo - brazzaville":"Congo","côte d’ivoire":"Côte d'Ivoire","myanmar (burma)":"Myanmar","eswatini":"eSwatini",
   "north macedonia":"Macedonia","palestinian territories":"Palestine","western sahara":"W. Sahara","solomon islands":"Solomon Is.","falkland islands":"Falkland Is.",
@@ -654,7 +654,7 @@ const T = (k, ...a) => { const v = (STR[LANG]||STR.en)[k]; return typeof v === "
 const CODE = {};
 try { const dn = new Intl.DisplayNames(["en"], {type:"region"}), A = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
   for (const x of A) for (const y of A){ const n = dn.of(x+y); if (n && n !== x+y) CODE[n.toLowerCase()] = x+y; } } catch(e){}
-Object.assign(CODE, {"usa":"US","united states of america":"US","uk":"GB","uae":"AE","ksa":"SA"});
+Object.assign(CODE, {"usa":"US","united states of america":"US","uk":"GB","uae":"AE","ksa":"SA","misr":"EG"});
 let dnAr = null; try { dnAr = new Intl.DisplayNames(["ar"], {type:"region"}); } catch(e){}
 const cName = c => { if (LANG !== "ar" || !dnAr) return c; const k = CODE[c.toLowerCase()]; try { return k ? dnAr.of(k) : c; } catch(e){ return c; } };
 function setLang(l){

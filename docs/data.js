@@ -20,9 +20,9 @@ window.DAR_CONFIG = {
   appTitle: "Al-Wisal",
   appTitleAr: "الوصال",
   appVersion: 21,   // raise this with android:versionCode for every new APK
-  countries: ["Saudi Arabia", "India", "Egypt"],   // always listed in Find Dar
+  countries: ["Saudi Arabia", "India", "Misr"],   // always listed in Find Dar
   showFindDar: true,   // set to false to hide Find Dar again
-  webVersion: 59,   // raise this for every design update (index.html and small files), no new APK needed
+  webVersion: 60,   // raise this for every design update (index.html and small files), no new APK needed
   updateUrl: "https://raw.githubusercontent.com/muhammedmammu404-cpu/al-wisal/main/update.json"
 };
 
