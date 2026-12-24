@@ -41,19 +41,19 @@
  ],
  "cities": {},
  "web2": {
-  "version": 55,
-  "base": "https://raw.githubusercontent.com/muhammedmammu404-cpu/al-wisal/f13cb64aa2d799eb8aeed4200339fdbf63438af9/docs/",
+  "version": 56,
+  "base": "https://raw.githubusercontent.com/muhammedmammu404-cpu/al-wisal/c2324356683de77e2b4a4be4efa605e7b71d7303/docs/",
   "files": [
    "a/p001.webp",
    "a/p003.webp",
    "data.js",
    "h/p001.webp",
    "index.html",
-   "opening-photo.webp",
+   "opening-photo-2.webp",
    "quran-icon.webp",
    "quran.js"
   ],
-  "notes": "Opening photo",
-  "notesAr": "صورة الافتتاح"
+  "notes": "New opening photo",
+  "notesAr": "صورة افتتاح جديدة"
  }
 }
