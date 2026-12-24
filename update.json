@@ -25,19 +25,20 @@
  ],
  "cities": {},
  "web2": {
-  "version": 58,
-  "base": "https://raw.githubusercontent.com/muhammedmammu404-cpu/al-wisal/4559caedd19b56e360b6fcf692103ee14ac8928c/docs/",
+  "version": 59,
+  "base": "https://raw.githubusercontent.com/muhammedmammu404-cpu/al-wisal/85361b6bfac0e090e53b18fe771bafb3f0b2ab19/docs/",
   "files": [
    "a/p001.webp",
    "a/p003.webp",
    "data.js",
+   "flags/eg.svg",
    "h/p001.webp",
    "index.html",
    "opening-photo-2.webp",
    "quran-icon.webp",
    "quran.js"
   ],
-  "notes": "Masool in Arabic",
-  "notesAr": "المسؤول بالعربية"
+  "notes": "Egypt added",
+  "notesAr": "إضافة مصر"
  }
 }
