@@ -41,8 +41,8 @@
  ],
  "cities": {},
  "web2": {
-  "version": 53,
-  "base": "https://raw.githubusercontent.com/muhammedmammu404-cpu/al-wisal/2df53e8b269e1610a9b66c1442fcb5f48fee477d/docs/",
+  "version": 54,
+  "base": "https://raw.githubusercontent.com/muhammedmammu404-cpu/al-wisal/fc235f008e5077783ad3d7b443d40302071f999d/docs/",
   "files": [
    "a/p001.webp",
    "a/p003.webp",
@@ -52,7 +52,7 @@
    "quran-icon.webp",
    "quran.js"
   ],
-  "notes": "Quran marker stays",
-  "notesAr": "علامة المصحف تبقى"
+  "notes": "Find Dar hidden for now",
+  "notesAr": "إخفاء ابحث عن دار مؤقتاً"
  }
 }
