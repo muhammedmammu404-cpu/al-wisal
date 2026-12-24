@@ -41,8 +41,8 @@
  ],
  "cities": {},
  "web2": {
-  "version": 57,
-  "base": "https://raw.githubusercontent.com/muhammedmammu404-cpu/al-wisal/346086a370ee653516ec8e34d37d67af85d6528c/docs/",
+  "version": 58,
+  "base": "https://raw.githubusercontent.com/muhammedmammu404-cpu/al-wisal/4559caedd19b56e360b6fcf692103ee14ac8928c/docs/",
   "files": [
    "a/p001.webp",
    "a/p003.webp",
@@ -53,7 +53,7 @@
    "quran-icon.webp",
    "quran.js"
   ],
-  "notes": "Find Dar is back",
-  "notesAr": "عودة ابحث عن دار"
+  "notes": "Masool in Arabic",
+  "notesAr": "المسؤول بالعربية"
  }
 }
