@@ -636,7 +636,7 @@ function group(list,k){ const m={}; list.forEach(d=>(m[d[k]]=m[d[k]]||[]).push(d
 const STR = {
   en: { search:"Search", results:n=>pl(n,"result"), noFound:"No Dar found", summary:(d,c)=>pl(d,"Dar")+" in "+pl(c,"country","countries"),
     selCountry:"SELECT COUNTRY", countrySub:(l,d)=>pl(l,"location")+" · "+pl(d,"Dar"), drag:"Drag the globe to turn it", none:"No Dars yet",
-    selLoc:"Select location", locs:"LOCATIONS", dars:n=>pl(n,"Dar"), noHere:"No Dar here yet", masool:"MASOOL", loc:"Location", call:"Call", wa:"WhatsApp",
+    selLoc:"Select location", locs:"LOCATIONS", dars:n=>pl(n,"Dar"), noHere:"No Dar here yet", masool:"المسؤول", loc:"Location", call:"Call", wa:"WhatsApp",
     ph:"Search country, city or Dar", back:"Back", allPhotos:"See all photos", close:"Close",
     homeSub:"", qaseeda:"Qaseeda", quran:"القرآن الكريم", qdlT:"Download the Mushaf", qdlS:"About 53 MB, only once. Then it works without internet.", qdlGo:"Download", qdlIng:(a,b)=>"Downloading the Mushaf… "+a+" / "+b, qdlDone:"The Mushaf is saved on this phone", qdlErr:"Download stopped. Check the internet and try again.", qdlRetry:"Try again", juz:"Juz", hadra:"الحضرة", auraad:"Auraad", findDar:"Find Dar", bSub:p=>p+" pages", sFind:"Search the contents", qSub:(q,p)=>"Diwan · "+q+" qaseedas · "+p+" pages",
     cont:"Continue reading", mark:"Your marker", markHint:"Tip: press and hold on a line to mark it. Tap the mark to remove it.", page:(n,t)=>"Page "+n+" / "+t, goto:"Go to page", open:"Open", list:"ALL QASEEDAS", qNum:n=>"Qaseeda "+n, qFind:"Search by first verse", qOpen:"Opening qaseeda", pg:"Page" },
