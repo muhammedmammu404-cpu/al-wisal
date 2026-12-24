@@ -675,15 +675,16 @@ function cards(items){
   return items.map((it,i)=>`<a class="c3" href="${it.href}" style="animation-delay:${i*70}ms">${it.flag ? `<span class="flag"><img src="${it.flag}" alt=""></span>` : `<span class="cube">${esc(ini(it.name))}</span>`}<span class="t"><b>${esc(it.name)}</b><small>${esc(it.sub)}</small></span><span class="chev">&#8250;</span></a>`).join("");
 }
 function darCard(d,i){
-  const wa = intl(d.amirWa || d.amirPhone, d.country).replace("+","");
+  const M = CFG.showMasool !== false;   // Masool details can be hidden from data.js
+  const wa = !M ? "" : intl(d.amirWa || d.amirPhone, d.country).replace("+","");
   const n = d.photos.length;
   const img = n ? `<div class="gal" data-d="${i}">${d.photos.map((u,k)=>`<img class="ph" src="${esc(u)}" alt="" loading="lazy" data-k="${k}">`).join("")}</div>${n>1?`<span class="cnt">1 / ${n}</span><button class="all" data-d="${i}">${T("allPhotos")} (${n})</button>`:""}`
     : `<div class="ph none"><svg width="56" height="56" viewBox="0 0 24 24" fill="#e2c58a" opacity=".8"><path d="M12 2C8 2 5 5 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-4-3-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></div>`;
   return `<div class="c3 dar" style="animation-delay:${i*90}ms"><div class="pw">${img}</div><div class="bd"><h2>${esc(d.name)}</h2>
     <div class="addr">${esc([d.address,d.city,d.country].filter(Boolean).join(", "))}</div>
     ${d.notes?`<div class="note">${esc(d.notes)}</div>`:""}
-    ${d.amirName||d.amirPhone?`<div class="amir">${d.amirPhoto?`<img class="face" src="${esc(d.amirPhoto)}" alt="" data-face="${i}">`:`<span class="cube">${esc(ini(d.amirName||"A"))}</span>`}<div><small>${T("masool")}</small><b>${esc(d.amirName)}</b>${d.amirPhone?`<div class="p"><span class="ltr">${esc(d.amirPhone)}</span></div>`:""}</div></div>`:""}
-    <div class="acts">${d.map&&/^https:\/\//.test(d.map)?`<a class="m" href="${esc(d.map)}" target="_blank" rel="noopener">${T("loc")}</a>`:""}${d.amirPhone?`<a href="tel:${esc(intl(d.amirPhone, d.country))}">${T("call")}</a>`:""}${wa?`<a class="w" href="https://wa.me/${esc(wa)}" target="_blank" rel="noopener">${T("wa")}</a>`:""}</div>
+    ${M&&(d.amirName||d.amirPhone)?`<div class="amir">${d.amirPhoto?`<img class="face" src="${esc(d.amirPhoto)}" alt="" data-face="${i}">`:`<span class="cube">${esc(ini(d.amirName||"A"))}</span>`}<div><small>${T("masool")}</small><b>${esc(d.amirName)}</b>${d.amirPhone?`<div class="p"><span class="ltr">${esc(d.amirPhone)}</span></div>`:""}</div></div>`:""}
+    <div class="acts">${d.map&&/^https:\/\//.test(d.map)?`<a class="m" href="${esc(d.map)}" target="_blank" rel="noopener">${T("loc")}</a>`:""}${M&&d.amirPhone?`<a href="tel:${esc(intl(d.amirPhone, d.country))}">${T("call")}</a>`:""}${wa?`<a class="w" href="https://wa.me/${esc(wa)}" target="_blank" rel="noopener">${T("wa")}</a>`:""}</div>
   </div></div>`;
 }
 let SHOWN = [];
