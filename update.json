@@ -25,8 +25,8 @@
  ],
  "cities": {},
  "web2": {
-  "version": 59,
-  "base": "https://raw.githubusercontent.com/muhammedmammu404-cpu/al-wisal/85361b6bfac0e090e53b18fe771bafb3f0b2ab19/docs/",
+  "version": 60,
+  "base": "https://raw.githubusercontent.com/muhammedmammu404-cpu/al-wisal/96ec976d224d75e2fbc156fbe512466ed34d7361/docs/",
   "files": [
    "a/p001.webp",
    "a/p003.webp",
@@ -38,7 +38,7 @@
    "quran-icon.webp",
    "quran.js"
   ],
-  "notes": "Egypt added",
-  "notesAr": "إضافة مصر"
+  "notes": "Misr",
+  "notesAr": "مصر"
  }
 }
