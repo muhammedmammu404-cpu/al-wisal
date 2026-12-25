@@ -23,7 +23,7 @@ window.DAR_CONFIG = {
   countries: ["Saudi Arabia", "India", "Misr"],   // always listed in Find Dar
   showMasool: false,   // Masool name, number, Call and WhatsApp hidden (Muhammed, 2026-12-24); set true to show
   showFindDar: true,   // set to false to hide Find Dar again
-  webVersion: 61,   // raise this for every design update (index.html and small files), no new APK needed
+  webVersion: 62,   // raise this for every design update (index.html and small files), no new APK needed
   updateUrl: "https://raw.githubusercontent.com/muhammedmammu404-cpu/al-wisal/main/update.json"
 };
 

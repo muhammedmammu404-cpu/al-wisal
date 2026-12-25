@@ -798,7 +798,10 @@ function renderHome(){
     sp.querySelector("img").src = k + "/p001.webp";
     if (rise) sp.querySelector(".i2").src = "a/p003.webp";
     sp.className = rise ? "on rise" : "on";
-    setTimeout(() => { location.hash = "#/" + k; sp.className = rise ? "off rise" : "off"; setTimeout(() => sp.className = "", 450); }, rise ? 3200 : 2000);
+    let done = false;
+    const go = () => { if (done) return; done = true; sp.onclick = null; clearTimeout(tm); location.hash = "#/" + k; sp.className = rise ? "off rise" : "off"; setTimeout(() => sp.className = "", 450); };
+    const tm = setTimeout(go, rise ? 3200 : 2000);
+    setTimeout(() => { if (!done) sp.onclick = go; }, 150);   // a touch on the cover opens the book straight away
   }));
   if (G) G.focus(null);
 }
@@ -1073,7 +1076,10 @@ if (!ANDROID && /^https?:$/.test(location.protocol) && "serviceWorker" in naviga
   setTimeout(() => { b.classList.add("off"); setTimeout(() => b.remove(), 520); }, 2000);   // logo, then the photo underneath shows
   setTimeout(() => {
     if (window.__reloadAfterBoot) { try { sessionStorage.setItem("aw_noboot","1"); } catch(e){} location.reload(); return; }   // the opening plays once, then the updated app appears
-    end2(); }, 2000 + 3000); })();
+    end2(); }, 2000 + 3000);
+  if (b2) b2.addEventListener("click", () => { if (!b.classList.contains("off") && document.body.contains(b)) return;   // the logo keeps its time
+    if (window.__reloadAfterBoot) { try { sessionStorage.setItem("aw_noboot","1"); } catch(e){} location.reload(); return; }
+    end2(); }); })();
 
 /* free-flowing noor on the main page: it wanders by itself; any card it touches receives noor */
 (function(){
