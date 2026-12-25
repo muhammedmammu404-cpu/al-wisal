@@ -25,8 +25,8 @@
  ],
  "cities": {},
  "web2": {
-  "version": 61,
-  "base": "https://raw.githubusercontent.com/muhammedmammu404-cpu/al-wisal/06985eb91e900281acaae029104f196b15c1734c/docs/",
+  "version": 62,
+  "base": "https://raw.githubusercontent.com/muhammedmammu404-cpu/al-wisal/f5148554f7dbdf1e64708eddd2ceb11a7a582f3c/docs/",
   "files": [
    "a/p001.webp",
    "a/p003.webp",
@@ -38,7 +38,7 @@
    "quran-icon.webp",
    "quran.js"
   ],
-  "notes": "Dar and location only",
-  "notesAr": "الدار والموقع فقط"
+  "notes": "Tap to skip opening pictures",
+  "notesAr": "المس لتخطي صور الافتتاح"
  }
 }
